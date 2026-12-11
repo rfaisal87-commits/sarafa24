@@ -4,6 +4,7 @@ import { T, CITY_UR, toL } from "@/lib/t";
 import { CITIES, cityOf, fmt } from "@/lib/rates";
 import { history } from "@/lib/data";
 import { Header, Page } from "@/components/Shell";
+import LiveRefresh from "@/components/LiveRefresh";
 import CityPicker from "@/components/CityPicker";
 import TrendChart from "@/components/TrendChart";
 export const revalidate = 300;
@@ -19,7 +20,7 @@ export default async function Trends({ params, searchParams }: P) {
   const cn = (c: string) => (l === "ur" ? CITY_UR[c] : c);
   const chip = (on: boolean) => `press flex-none rounded-full px-4 py-2 text-sm font-semibold ${on ? "bg-ink text-paper" : "bg-chip"}`;
   const day = (d: string) => new Date(d).toLocaleDateString("en-PK", { day: "numeric", month: "short", timeZone: "Asia/Karachi" });
-  return (<><Header lang={l} title={t.trendsT} sub={cn(city)} city={city} />
+  return (<><LiveRefresh label={t.refreshing} /><Header lang={l} title={t.trendsT} sub={cn(city)} city={city} />
     <Page>
       <CityPicker label={t.cityLbl} current={cn(city)} items={CITIES.map((c) => ({ name: cn(c), href: q({ city: c }), on: c === city }))} />
       <div className="flex flex-wrap gap-2"><Link href={q({ m: "gold24" })} className={chip(metal === "gold24")}>{t.k24}</Link><Link href={q({ m: "silver" })} className={chip(metal === "silver")}>{t.silver}</Link>

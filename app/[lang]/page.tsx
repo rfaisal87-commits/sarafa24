@@ -9,6 +9,8 @@ import CountUp from "@/components/CountUp";
 import Spark from "@/components/Spark";
 import CaratRows from "@/components/CaratRows";
 import Icon from "@/components/Icon";
+import Ago from "@/components/Ago";
+import LiveRefresh from "@/components/LiveRefresh";
 import CityPicker from "@/components/CityPicker";
 import ShareBar from "@/components/ShareBar";
 export const revalidate = 60;
@@ -32,6 +34,7 @@ export default async function Rates({ params, searchParams }: P) {
   const tools = [["calculator", "calc", t.calc], ["zakat", "zakat", t.zakat], ["vault", "vault", t.vault], ["alerts", "bell", t.alertsShort]] as const;
   const g = hist.map((h) => h.gold24); const lo = g.length ? Math.min(...g) : 0, hi = g.length ? Math.max(...g) : 0; const pos = cur && hi > lo ? Math.min(1, Math.max(0, (cur.gold24 - lo) / (hi - lo))) : null;
   return (<>
+    <LiveRefresh label={t.refreshing} />
     <Header lang={l} city={city} wide />
     <Page wide>
       <h2 className="sr-only">{l === "ur" ? `${CITY_UR[city]} میں آج سونے چاندی کا بھاؤ` : `Gold and silver rate in ${city} today`}</h2>
@@ -48,7 +51,7 @@ export default async function Rates({ params, searchParams }: P) {
           <p className="mt-2 text-[44px] font-extrabold leading-none tracking-tight"><CountUp to={cur.gold24} /></p>
           <div className="mt-2 flex items-center justify-between text-[13px] font-bold">
             <span dir="ltr" className="num">{diff === 0 ? t.unchanged : `${diff > 0 ? "▲" : "▼"} Rs ${fmt(Math.abs(diff))} (${Math.abs(pct).toFixed(2)}%)`}</span>
-            <span className="font-semibold opacity-80">{t.updated} <bdi dir="ltr">{fmtT(cur.published_at)}</bdi></span></div>
+            <span className="text-end font-semibold opacity-80"><Ago at={cur.published_at} lang={l} label={t.updated} stale={t.staleRate} /><bdi dir="ltr" className="block text-[11px] font-medium opacity-80">{fmtT(cur.published_at)}</bdi></span></div>
           {hist.length > 1 && <div className="-mx-1 mt-3 text-[#2A1D04]"><Spark data={hist.map((h) => h.gold24)} h={56} stroke="#2A1D04" /></div>}
         </section>
         <CaratRows rows={rows} units={{ tola: t.per, g10: t.per10, g: t.perG }} perLabel={t.per} />
