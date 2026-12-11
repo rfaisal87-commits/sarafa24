@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 import { T, toL } from "@/lib/t";
-export const Mark = () => (<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden className="flex-none"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F3D98B" /><stop offset=".5" stopColor="#D4A73C" /><stop offset="1" stopColor="#A87B1E" /></linearGradient></defs><path d="M9 9h14l5 14H4z" fill="url(#mk)" /><path d="M9 9l-2 5h18l-2-5" fill="#fff" fillOpacity=".35" /></svg>);
+export const Mark = () => (<svg width="32" height="32" viewBox="0 0 512 512" aria-hidden className="flex-none"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F3D98B" /><stop offset=".5" stopColor="#D4A73C" /><stop offset="1" stopColor="#A87B1E" /></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#mk)" /><path d="M150 214h212l54 140H96z" fill="#2A1D04" /><path d="M150 214h212l-26 62H176z" fill="#FBEFC8" /><path d="M256 96l14 40 40 14-40 14-14 40-14-40-40-14 40-14z" fill="#FFF8E1" /></svg>);
 export function Header({ lang, title, sub, city, wide }: { lang: string; title?: string; sub?: string; city?: string; wide?: boolean }) {
   const l = toL(lang); const t = T[l];
   return (<header className={`mx-auto flex w-full items-center justify-between px-5 pb-3 pt-6 ${wide ? "md:max-w-4xl" : "md:max-w-2xl"}`}>
