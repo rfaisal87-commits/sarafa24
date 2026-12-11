@@ -25,7 +25,7 @@ export default function AlertsView({ t, lang, defCity }: { t: Record<string, str
       <select value={city} onChange={(e) => setCity(e.target.value)} className={inp} aria-label={t.alertCity}>{CITIES.map((c) => <option key={c} value={c}>{cn(c)}</option>)}</select>
       <div className="flex gap-2"><button onClick={() => setMetal("gold24")} className={seg(metal === "gold24")}>{t.metalG}</button><button onClick={() => setMetal("silver")} className={seg(metal === "silver")}>{t.silver}</button></div>
       <div className="flex gap-2"><button onClick={() => setDir("below")} className={seg(dir === "below")}>{t.below}</button><button onClick={() => setDir("above")} className={seg(dir === "above")}>{t.above}</button></div>
-      <input inputMode="numeric" dir="ltr" placeholder={t.priceLbl} value={price} onChange={(e) => setPrice(e.target.value)} className={`${inp} num`} />
+      <input inputMode="numeric" dir="ltr" placeholder={t.priceLbl} aria-label={t.priceLbl} value={price} onChange={(e) => setPrice(e.target.value)} className={`${inp} num`} />
       <button onClick={create} className="press rounded-full bg-ink py-3 font-bold text-paper">{t.createAlert}</button></div>
     {msg && <p className="text-sm font-semibold text-gold">{msg}</p>}
     {list.length === 0 ? <p className="text-center text-sm text-mute">{t.noAlerts}</p> : list.map((a) => (<div key={a.id} className="flex items-center justify-between rounded-2xl border border-line bg-card p-3.5">

@@ -2,7 +2,7 @@
 import { useEffect, useState, useCallback } from "react";
 import type { User } from "@supabase/supabase-js";
 import { db } from "@/lib/db";
-export type Profile = { id: string; email: string | null; name: string | null; mobile: string | null; city: string | null; wa_consent: boolean; source: string | null; created_at: string };
+export type Profile = { id: string; email: string | null; name: string | null; mobile: string | null; city: string | null; wa_consent: boolean; source: string | null; created_at: string; ref_code: string | null; referred_by: string | null };
 export function useAuth() {
   const sb = db(); const [user, setUser] = useState<User | null>(null); const [profile, setProfile] = useState<Profile | null>(null); const [ready, setReady] = useState(false);
   const load = useCallback(async (u: User | null) => { if (!u) { setProfile(null); return; } const { data } = await sb.from("profiles").select("*").eq("id", u.id).maybeSingle(); setProfile((data as Profile) ?? null); }, [sb]);

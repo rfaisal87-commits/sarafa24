@@ -1,5 +1,5 @@
-# Sarafa24 – release 2 update
-1. Supabase > SQL Editor > New query > paste the whole file `supabase/schema2.sql` > Run. (Safe to run twice.)
-2. Supabase > Authentication > URL Configuration: Site URL = your site; Redirect URLs = your site + `/**`.
-3. GitHub repo > Add file > Upload files: upload everything from this zip (replace existing). Commit.
-4. Vercel redeploys by itself in about a minute.
+# Sarafa24 – deploy notes
+- Push to GitHub main: Vercel deploys by itself.
+- Database changes are already applied (see supabase/README.md).
+- Vercel env vars: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY (Config type), METALCHARTS_API_KEY (Secret).
+- Supabase Auth > URL Configuration: Site URL and Redirect URLs (site + /**) must match the live domain. Change them when the custom domain is connected.

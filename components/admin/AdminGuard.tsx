@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAdmin } from "../useAuth";
 import { SignIn } from "../AuthGate";
-const L: [string, string][] = [["Rates", ""], ["People", "/people"], ["Analytics", "/analytics"], ["QR codes", "/qr"]];
+import { ADMIN_LINKS as L } from "./links";
 export default function AdminGuard({ lang, children }: { lang: string; children: (a: ReturnType<typeof useAdmin>) => React.ReactNode }) {
   const a = useAdmin(); const path = usePathname() ?? "";
   const t = { signinT: "Admin sign in", signinD: "We email you a secure link.", email: "Email", sendLink: "Send sign-in link", checkMail: "Check your email and tap the link.", privacy: "" };

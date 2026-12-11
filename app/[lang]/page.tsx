@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getSpot } from "@/lib/spot";
 import { T, CITY_UR, SHOP, toL } from "@/lib/t";
 import { CARATS, CITIES, adjOf, caratPrice, cityOf, fmt } from "@/lib/rates";
-import { history, latest } from "@/lib/data";
+import { history, latest, lockEnabled } from "@/lib/data";
 import { Header, Page } from "@/components/Shell";
 import CountUp from "@/components/CountUp";
 import Spark from "@/components/Spark";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params, searchParams }: P): Promise<Met
 }
 export default async function Rates({ params, searchParams }: P) {
   const l = toL((await params).lang); const t = T[l]; const city = cityOf((await searchParams).city);
-  const [{ cur, prev }, hist] = await Promise.all([latest(city), history(city, 30)]);
+  const [{ cur, prev }, hist, lockOn] = await Promise.all([latest(city), history(city, 30), lockEnabled()]);
   const spot = await getSpot(cur?.spot_manual ?? null);
   const cn = (c: string) => (l === "ur" ? CITY_UR[c] : c);
   const fmtT = (d: string) => new Date(d).toLocaleString("en-PK", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" });
@@ -33,6 +33,8 @@ export default async function Rates({ params, searchParams }: P) {
   return (<>
     <Header lang={l} city={city} wide />
     <Page wide>
+      <h2 className="sr-only">{l === "ur" ? `${CITY_UR[city]} میں آج سونے چاندی کا بھاؤ` : `Gold and silver rate in ${city} today`}</h2>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "JewelryStore", name: "Pure Gold Jewellers", telephone: "+92-300-9665770", address: { "@type": "PostalAddress", streetAddress: "Shop 5, Chase Up Plaza, Satiana Road", addressLocality: "Faisalabad", addressCountry: "PK" } }).replace(/</g, "\\u003c") }} />
       {spot && (<div className="animate-up flex items-center justify-between rounded-2xl md:col-span-2 bg-[#1D1D1F] px-4 py-3 text-white dark:bg-[#202024]">
         <div><p className="text-[11px] font-semibold text-[#D9C79A]">{t.spot}</p><p dir="ltr" className="num text-[22px] font-extrabold">${spot.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
         <div className="text-end"><p dir="ltr" className={`num text-sm font-bold ${spot.changePct < 0 ? "text-[#F2A199]" : "text-[#7FD6A0]"}`}>{spot.manual ? "" : `${spot.changePct < 0 ? "▼" : "▲"} ${Math.abs(spot.changePct).toFixed(2)}%`}</p>
@@ -58,6 +60,8 @@ export default async function Rates({ params, searchParams }: P) {
       <section className="md:col-span-2"><h2 className="mb-2 text-sm font-bold text-mute">{t.tools}</h2>
         <div className="grid grid-cols-4 gap-2">{tools.map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[12px] font-bold">{name}</span></Link>))}</div></section>
+      <section className="md:col-span-2"><h2 className="mb-2 text-sm font-bold text-mute">{t.services}</h2>
+        <div className={`grid gap-2 ${lockOn ? "grid-cols-3" : "grid-cols-2"}`}>{([["purchases", "vault", t.purchasesT], ["visit", "pin", t.visitT], ...(lockOn ? [["lock", "shield", t.lockT]] : [])] as const).map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[12px] font-bold">{name}</span></Link>))}</div></section>
       <section className="rounded-3xl bg-sand p-5 md:col-span-2">
         <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-gold"><Icon n="gem" /></span><div><p className="text-[16px] font-extrabold">{t.promo}</p><p className="text-xs text-mute">{t.promo2}</p></div></div>
         <div className="mt-4 grid grid-cols-2 gap-2.5">

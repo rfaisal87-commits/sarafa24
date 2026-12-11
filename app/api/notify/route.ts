@@ -1,6 +1,6 @@
-import * as wpAll from "web-push";
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const webpush: typeof wpAll = (wpAll as any).default ?? wpAll;
+import { revalidateTag } from "next/cache";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const webpush = require("web-push") as typeof import("web-push");
 import { createClient } from "@supabase/supabase-js";
 export const dynamic = "force-dynamic";
 const SIX = 12 * 3600e3;
@@ -11,6 +11,7 @@ export async function POST(req: Request) {
   const { data: adm } = await sb.from("admins").select("email").limit(1);
   if (!adm?.length) return Response.json({ error: "not admin" }, { status: 403 });
   const { cities } = (await req.json()) as { cities: string[] };
+  revalidateTag("rates"); // show the new rates to visitors straight away
   const { data: sec } = await sb.from("push_secret").select("private_key").limit(1).single();
   const { data: pk } = await sb.from("push_keys").select("public_key").limit(1).single();
   if (!sec || !pk) return Response.json({ sent: 0, error: "no keys" });

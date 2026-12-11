@@ -20,9 +20,9 @@ function Goals({ g24, t }: { g24: number; t: Record<string, string> }) {
         <p dir="ltr" className="num mt-2 text-sm"><b>{pct}%</b> {t.goalPct} · {g.saved_tola} / {g.target_tola} {t.tola}</p>
         <p dir="ltr" className="num text-xs text-mute">{Math.max(0, +(g.target_tola - g.saved_tola).toFixed(2))} {t.tola} {t.goalNeed} · {t.goalWorth}: Rs {f(g.target_tola * g24)}</p>
         <div className="mt-2 flex gap-2">{[0.5, 1].map((x) => <button key={x} onClick={async () => { await sb.from("goals").update({ saved_tola: g.saved_tola + x }).eq("id", g.id); load(); }} className="press rounded-full bg-chip px-3 py-1.5 text-xs font-bold">+{x} {t.tola}</button>)}</div></div>); })}
-    {open ? (<div className="flex flex-col gap-2.5 rounded-3xl border border-line bg-card p-4"><input placeholder={t.goalName} value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} className={inp} />
-      <input inputMode="decimal" dir="ltr" placeholder={t.goalTarget} value={d.target} onChange={(e) => setD({ ...d, target: e.target.value })} className={inp} />
-      <input inputMode="decimal" dir="ltr" placeholder={t.goalSaved} value={d.saved} onChange={(e) => setD({ ...d, saved: e.target.value })} className={inp} />
+    {open ? (<div className="flex flex-col gap-2.5 rounded-3xl border border-line bg-card p-4"><input placeholder={t.goalName} aria-label={t.goalName} value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} className={inp} />
+      <input inputMode="decimal" dir="ltr" placeholder={t.goalTarget} aria-label={t.goalTarget} value={d.target} onChange={(e) => setD({ ...d, target: e.target.value })} className={inp} />
+      <input inputMode="decimal" dir="ltr" placeholder={t.goalSaved} aria-label={t.goalSaved} value={d.saved} onChange={(e) => setD({ ...d, saved: e.target.value })} className={inp} />
       <button onClick={async () => { if (!d.name.trim() || !n(d.target)) return; await sb.from("goals").insert({ name: d.name.trim(), target_tola: n(d.target), saved_tola: n(d.saved) }); setD({ name: "", target: "", saved: "" }); setOpen(false); load(); }} className="press rounded-full bg-ink py-3 font-bold text-paper">{t.save}</button></div>
     ) : (<button onClick={() => setOpen(true)} className="press flex items-center justify-center gap-2 rounded-full bg-chip py-3 font-bold"><Icon n="plus" s={18} />{t.goalAdd}</button>)}</section>);
 }
@@ -51,12 +51,12 @@ export default function VaultApp({ g24, silver, prev24, prevSilver, t }: { g24: 
         <div className="flex items-center gap-3"><div className="text-end"><p className="text-[11px] text-mute">{t.worth}</p><p dir="ltr" className="num font-extrabold">Rs {f(v)}</p></div>
           <button aria-label={t.del} onClick={() => remove(i.id)} className="press text-mute"><Icon n="trash" s={18} /></button></div></div>); })}
     {open ? (<div className="flex flex-col gap-2.5 rounded-3xl border border-line bg-card p-4">
-      <input placeholder={t.name} value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} className={inp} />
+      <input placeholder={t.name} aria-label={t.name} value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} className={inp} />
       <div className="flex gap-2"><button onClick={() => setD({ ...d, metal: "gold" })} className={seg(d.metal === "gold")}>{t.gold}</button><button onClick={() => setD({ ...d, metal: "silver" })} className={seg(d.metal === "silver")}>{t.silver}</button></div>
       {d.metal === "gold" && <div className="flex gap-2">{["24", "22", "21", "18"].map((c) => <button key={c} onClick={() => setD({ ...d, k: c })} className={seg(d.k === c)}>{c}K</button>)}</div>}
-      <div className="flex gap-2"><input inputMode="decimal" dir="ltr" placeholder={t.weight} value={d.w} onChange={(e) => setD({ ...d, w: e.target.value })} className={inp} />
+      <div className="flex gap-2"><input inputMode="decimal" dir="ltr" placeholder={t.weight} aria-label={t.weight} value={d.w} onChange={(e) => setD({ ...d, w: e.target.value })} className={inp} />
         <button onClick={() => setD({ ...d, unit: d.unit === "tola" ? "gram" : "tola" })} className="press rounded-xl bg-chip px-4 font-bold">{t[d.unit]}</button></div>
-      <input inputMode="decimal" dir="ltr" placeholder={t.paid} value={d.paid} onChange={(e) => setD({ ...d, paid: e.target.value })} className={inp} />
+      <input inputMode="decimal" dir="ltr" placeholder={t.paid} aria-label={t.paid} value={d.paid} onChange={(e) => setD({ ...d, paid: e.target.value })} className={inp} />
       <button onClick={() => { if (!num(d.w)) return; add({ name: d.name, metal: d.metal as "gold", k: num(d.k), w: num(d.w), unit: d.unit as "tola", paid: num(d.paid) }); setD({ name: "", metal: "gold", k: "22", w: "", unit: "tola", paid: "" }); setOpen(false); }} className="press rounded-full bg-ink py-3 font-bold text-paper">{t.save}</button></div>
     ) : (<button onClick={() => setOpen(true)} className="press flex items-center justify-center gap-2 rounded-full bg-ink py-3.5 font-bold text-paper"><Icon n="plus" s={18} />{t.add}</button>)}
     <Goals g24={g24} t={t} />

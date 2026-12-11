@@ -1,0 +1,1 @@
+export const ADMIN_LINKS: [string, string][] = [["Rates", ""], ["People", "/people"], ["Visits", "/visits"], ["Locks", "/locks"], ["Service", "/service"], ["Analytics", "/analytics"], ["QR codes", "/qr"]];
