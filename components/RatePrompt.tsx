@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 export default function RatePrompt({ lang, t }: { lang: string; t: Record<string, string> }) {
   const r = useRouter(); const path = usePathname() ?? ""; const [show, setShow] = useState(false);
-  const skip = /\/(admin|feedback|help)/.test(path);
+  const skip = /\/(admin|feedback|help|welcome)/.test(path);
   useEffect(() => {
     if (skip) return;
     try {
