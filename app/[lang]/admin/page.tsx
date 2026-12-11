@@ -1,4 +1,5 @@
 "use client";
+import SpotStatus from "@/components/admin/SpotStatus";
 import { useEffect, useMemo, useState } from "react";
 import { db } from "@/lib/db";
 import AdminNav from "@/components/admin/AdminNav";
@@ -37,6 +38,7 @@ export default function Admin() {
   if (!isAdmin) return <main className="px-5 py-8"><h1 className="text-2xl font-extrabold">No access</h1><p className="text-mute">{user} is not an admin.</p></main>;
   return (<main className="mx-auto flex w-full flex-col gap-3 px-5 py-6 md:max-w-2xl"><div><p className="text-[13px] font-semibold text-mute">Admin</p><h1 className="text-3xl font-extrabold">Publish rates</h1></div><AdminNav />
     <div className="-mx-5 flex gap-2 overflow-x-auto px-5">{CITIES.map((c) => (<button key={c} onClick={() => { setCity(c); setWarn(false); }} className={`flex-none rounded-full px-4 py-2.5 text-sm font-semibold ${c === city ? "bg-ink text-white" : "bg-chip"}`}>{c}</button>))}</div>
+    <SpotStatus sb={sb} />
     <section className="flex flex-col gap-2 rounded-2xl border border-line bg-card p-4"><p className="text-[13px] font-bold text-gold">Enter these</p>
       <label className="text-sm text-mute">24K per tola (Rs)<input className={box} inputMode="numeric" value={g24} onChange={(e) => { setG24(e.target.value); setWarn(false); }} /></label>
       <label className="text-sm text-mute">Silver per tola (Rs)<input className={box} inputMode="numeric" value={silver} onChange={(e) => setSilver(e.target.value)} /></label>
