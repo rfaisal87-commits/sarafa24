@@ -1,0 +1,5 @@
+export const T = {
+  en: { dir: "ltr", font: "Inter", kick: "Today's rates", per: "per tola", gold: "Gold", k24: "24K", silver: "Silver", spot: "Gold (XAU/USD) per ounce", manual: "Updated by us", updated: "Last updated", none: "Rates for this city are not published yet.", wa: "WhatsApp", promo: "Pure Gold Jewellers", promo2: "IGI certified diamond grader", credit: "Metal prices by MetalCharts", note: "Rates are indicative. Final rate at the shop.", other: "اردو" },
+  ur: { dir: "rtl", font: "Noto Naskh Arabic", kick: "آج کے بھاؤ", per: "فی تولہ", gold: "سونا", k24: "24 قیراط", silver: "چاندی", spot: "سونا (XAU/USD) فی اونس", manual: "ہماری طرف سے", updated: "آخری اپڈیٹ", none: "اس شہر کے بھاؤ ابھی شائع نہیں ہوئے۔", wa: "واٹس ایپ", promo: "پیور گولڈ جیولرز", promo2: "آئی جی آئی سند یافتہ ڈائمنڈ گریڈر", credit: "Metal prices by MetalCharts", note: "بھاؤ اندازاً ہیں۔ حتمی بھاؤ دکان پر۔", other: "EN" },
+} as const;
+export const CITY_UR: Record<string, string> = { Faisalabad: "فیصل آباد", Lahore: "لاہور", Karachi: "کراچی", Islamabad: "اسلام آباد", Multan: "ملتان", Peshawar: "پشاور" };
