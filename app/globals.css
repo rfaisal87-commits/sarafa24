@@ -1,3 +1,13 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-body{background:#FAFAF7;color:#1D1D1F;font-family:var(--f),system-ui,sans-serif}
+:root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#1D1D1F;--mute:#6B6B6B;--line:#E8E4DA;--chip:#EFECE4;--sand:#F3EBDA;--gold:#8A6A25}
+.dark{--bg:#0E0E10;--card:#19191C;--ink:#F5F5F7;--mute:#9C9CA3;--line:#2A2A2E;--chip:#25252A;--sand:#2B2518;--gold:#D9B35F}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .num{font-variant-numeric:tabular-nums}
+.goldcard{background:linear-gradient(135deg,#F3D98B 0%,#D4A73C 45%,#A87B1E 100%);color:#2A1D04}
+.glass{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.skel{position:relative;overflow:hidden;background:var(--chip);border-radius:16px}
+.skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 1.4s infinite}
+.press{transition:transform .15s ease}.press:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[dir=rtl] .flip{transform:scaleX(-1)}

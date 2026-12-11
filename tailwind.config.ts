@@ -1,2 +1,5 @@
 import type { Config } from "tailwindcss";
-export default { content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"], theme: { extend: { colors: { paper: "#FAFAF7", ink: "#1D1D1F", mute: "#6B6B6B", gold: "#8A6A25", sand: "#F3EBDA", chip: "#EFECE4" } } }, plugins: [] } satisfies Config;
+export default { content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"], darkMode: "class",
+  theme: { extend: { colors: { paper: "var(--bg)", card: "var(--card)", ink: "var(--ink)", mute: "var(--mute)", line: "var(--line)", chip: "var(--chip)", sand: "var(--sand)", gold: "var(--gold)" },
+    keyframes: { up: { from: { opacity: "0", transform: "translateY(10px)" }, to: { opacity: "1", transform: "none" } }, shimmer: { "100%": { transform: "translateX(100%)" } } },
+    animation: { up: "up .5s cubic-bezier(.2,.7,.2,1) both" } } }, plugins: [] } satisfies Config;

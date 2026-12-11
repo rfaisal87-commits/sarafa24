@@ -1,0 +1,28 @@
+"use client";
+import { useState } from "react";
+const f = (n: number) => Math.round(n).toLocaleString("en-PK");
+const TOLA = 11.664;
+export default function Calculator({ g24, t }: { g24: number; t: Record<string, string> }) {
+  const [w, setW] = useState("1"); const [unit, setUnit] = useState<"tola" | "gram" | "masha">("tola"); const [k, setK] = useState(22);
+  const [mk, setMk] = useState("0"); const [mode, setMode] = useState<"g" | "p">("g"); const [wa, setWa] = useState("0");
+  const num = (v: string) => Number(v.replace(/,/g, "")) || 0;
+  const grams = num(w) * (unit === "tola" ? TOLA : unit === "masha" ? TOLA / 12 : 1);
+  const perG = (g24 * k) / 24 / TOLA; const gold = grams * perG * (1 + num(wa) / 100);
+  const making = mode === "g" ? grams * num(mk) : gold * (num(mk) / 100);
+  const seg = (on: boolean) => `press flex-1 rounded-xl py-2.5 text-sm font-bold ${on ? "bg-ink text-paper" : "bg-chip"}`;
+  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 text-lg font-bold outline-none focus:border-[#D4A73C]";
+  return (<div className="flex flex-col gap-4">
+    <div className="rounded-3xl border border-line bg-card p-4"><label className="text-xs font-bold text-mute">{t.weight}</label>
+      <div className="mt-1 flex gap-2"><input inputMode="decimal" dir="ltr" value={w} onChange={(e) => setW(e.target.value)} className={inp} />
+      </div><div className="mt-2 flex gap-2">{(["tola", "masha", "gram"] as const).map((u) => <button key={u} onClick={() => setUnit(u)} className={seg(unit === u)}>{t[u]}</button>)}</div></div>
+    <div className="rounded-3xl border border-line bg-card p-4"><p className="text-xs font-bold text-mute">{t.carat}</p>
+      <div className="mt-2 flex gap-2">{[24, 22, 21, 18].map((c) => <button key={c} onClick={() => setK(c)} className={seg(k === c)}>{c}K</button>)}</div></div>
+    <div className="rounded-3xl border border-line bg-card p-4"><p className="text-xs font-bold text-mute">{t.making}</p>
+      <div className="mt-2 flex gap-2"><button onClick={() => setMode("g")} className={seg(mode === "g")}>{t.makingPer}</button><button onClick={() => setMode("p")} className={seg(mode === "p")}>{t.makingPct}</button></div>
+      <input inputMode="decimal" dir="ltr" value={mk} onChange={(e) => setMk(e.target.value)} className={`${inp} mt-2`} />
+      <label className="mt-3 block text-xs font-bold text-mute">{t.wastage}</label><input inputMode="decimal" dir="ltr" value={wa} onChange={(e) => setWa(e.target.value)} className={`${inp} mt-1`} /></div>
+    <div className="goldcard rounded-[28px] p-5"><div className="flex justify-between text-sm font-semibold"><span>{t.goldVal}</span><span dir="ltr" className="num">Rs {f(gold)}</span></div>
+      <div className="mt-1 flex justify-between text-sm font-semibold"><span>{t.makingVal}</span><span dir="ltr" className="num">Rs {f(making)}</span></div>
+      <div className="mt-3 border-t border-black/15 pt-3"><p className="text-xs font-bold">{t.total}</p><p dir="ltr" className="num text-[38px] font-extrabold leading-tight">Rs {f(gold + making)}</p></div></div>
+    <p className="text-center text-xs text-mute">{t.calcNote}</p></div>);
+}

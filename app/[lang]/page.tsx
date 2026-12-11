@@ -1,44 +1,64 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import type { Metadata } from "next";
 import { getSpot } from "@/lib/spot";
-import { T, CITY_UR } from "@/lib/t";
-import { CARATS, CITIES, Row, adjOf, caratPrice, fmt } from "@/lib/rates";
+import { T, CITY_UR, SHOP, toL } from "@/lib/t";
+import { CARATS, CITIES, adjOf, caratPrice, cityOf, fmt } from "@/lib/rates";
+import { history, latest } from "@/lib/data";
+import { Header, Page } from "@/components/Shell";
+import CountUp from "@/components/CountUp";
+import Spark from "@/components/Spark";
+import CaratRows from "@/components/CaratRows";
+import Icon from "@/components/Icon";
+import ShareBar from "@/components/ShareBar";
 export const revalidate = 60;
-export default async function Rates({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ city?: string }> }) {
-  const { lang } = await params; const l = lang === "ur" ? "ur" : "en"; const t = T[l];
-  const q = (await searchParams).city; const city = CITIES.includes(q as never) ? (q as string) : "Faisalabad";
-  const { data } = await db().from("rates").select("*").eq("city", city).order("published_at", { ascending: false }).limit(2);
-  const [cur, prev] = (data ?? []) as Row[];
+type P = { params: Promise<{ lang: string }>; searchParams: Promise<{ city?: string }> };
+export async function generateMetadata({ params, searchParams }: P): Promise<Metadata> {
+  const l = toL((await params).lang); const city = cityOf((await searchParams).city);
+  const alternates = { canonical: `/${l}/gold-rate-in-${city.toLowerCase()}`, languages: { en: `/en/gold-rate-in-${city.toLowerCase()}`, ur: `/ur/gold-rate-in-${city.toLowerCase()}` } };
+  return l === "ur" ? { alternates, title: `${CITY_UR[city]} میں آج سونے چاندی کا بھاؤ`, description: `${CITY_UR[city]} میں آج کا 24، 22، 21 اور 18 قیراط سونے اور چاندی کا فی تولہ بھاؤ۔` }
+    : { alternates, title: `Gold rate in ${city} today`, description: `Today's 24K, 22K, 21K and 18K gold and silver rate per tola in ${city}, Pakistan.` };
+}
+export default async function Rates({ params, searchParams }: P) {
+  const l = toL((await params).lang); const t = T[l]; const city = cityOf((await searchParams).city);
+  const [{ cur, prev }, hist] = await Promise.all([latest(city), history(city, 30)]);
   const spot = await getSpot(cur?.spot_manual ?? null);
   const cn = (c: string) => (l === "ur" ? CITY_UR[c] : c);
-  const when = cur ? new Date(cur.published_at).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" }) : "";
-  const arrow = (a: number, b?: number) => (b === undefined || a === b ? "" : a > b ? "▲" : "▼");
-  const col = (a: number, b?: number) => (b === undefined || a === b ? "" : a > b ? "text-green-700" : "text-red-700");
-  return (
-    <main className="flex flex-col gap-3 px-5 pb-8 pt-6">
-      <div className="flex items-center justify-between">
-        <div><p className="text-[13px] font-semibold text-mute">{t.kick}</p><h1 className="text-3xl font-extrabold">{l === "ur" ? "صرافہ 24" : "Sarafa24"}</h1></div>
-        <Link href={`/${l === "ur" ? "en" : "ur"}?city=${city}`} className="rounded-full bg-chip px-3.5 py-2 text-[13px] font-bold">{t.other}</Link>
-      </div>
-      {spot && (<div className="flex items-center justify-between rounded-2xl bg-ink px-4 py-2.5 text-white">
-        <div><p className="text-xs font-semibold text-[#D9C79A]">{t.spot}</p><p dir="ltr" className="num text-[22px] font-extrabold">${spot.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
+  const fmtT = (d: string) => new Date(d).toLocaleString("en-PK", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" });
+  const diff = cur && prev ? cur.gold24 - prev.gold24 : 0;
+  const pct = cur && prev && prev.gold24 ? (diff / prev.gold24) * 100 : 0;
+  const rows = cur ? [...CARATS.map((k) => ({ key: `${k}K`, label: l === "ur" ? `${k} قیراط` : `${k} carat`, price: caratPrice(cur.gold24, k, adjOf(cur, k)), prev: prev ? caratPrice(prev.gold24, k, adjOf(prev, k)) : undefined })),
+    { key: "Ag", label: t.silver, price: cur.silver, prev: prev?.silver }] : [];
+  const tools = [["calculator", "calc", t.calc, t.calcD], ["zakat", "zakat", t.zakat, t.zakatD], ["vault", "vault", t.vault, t.vaultD]] as const;
+  return (<>
+    <Header lang={l} city={city} />
+    <Page>
+      {spot && (<div className="animate-up flex items-center justify-between rounded-2xl bg-[#1D1D1F] px-4 py-3 text-white dark:bg-[#202024]">
+        <div><p className="text-[11px] font-semibold text-[#D9C79A]">{t.spot}</p><p dir="ltr" className="num text-[22px] font-extrabold">${spot.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
         <div className="text-end"><p dir="ltr" className={`num text-sm font-bold ${spot.changePct < 0 ? "text-[#F2A199]" : "text-[#7FD6A0]"}`}>{spot.manual ? "" : `${spot.changePct < 0 ? "▼" : "▲"} ${Math.abs(spot.changePct).toFixed(2)}%`}</p>
-          <p className="text-xs text-[#D9C79A]">{spot.manual ? t.manual : new Date(spot.at).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" })}</p></div></div>)}
-      {spot && !spot.manual && <a href="https://metalcharts.org" rel="noopener" className="text-[11px] text-mute">{t.credit}</a>}
-      <div className="-mx-5 flex gap-2 overflow-x-auto px-5">{CITIES.map((c) => (<Link key={c} href={`/${l}?city=${c}`} className={`flex-none rounded-full px-4 py-2.5 text-sm font-semibold ${c === city ? "bg-ink text-white" : "bg-chip"}`}>{cn(c)}</Link>))}</div>
-      {!cur ? <p className="rounded-2xl bg-white p-5 text-sm text-mute">{t.none}</p> : (<>
-        <section className="rounded-3xl border border-[#E8E4DA] bg-white p-5 shadow-sm">
-          <p className="text-sm font-bold text-[#7A5F2A]">{t.k24} · {cn(city)} · {t.per}</p>
-          <p className="num text-[44px] font-extrabold leading-tight tracking-tight">Rs {fmt(cur.gold24)}</p>
-          <div className="flex items-center justify-between"><p className={`text-sm font-bold ${col(cur.gold24, prev?.gold24)}`}>{arrow(cur.gold24, prev?.gold24)} {prev && cur.gold24 !== prev.gold24 ? `Rs ${fmt(Math.abs(cur.gold24 - prev.gold24))}` : ""}</p><p className="text-xs text-mute">{t.updated}: {when}</p></div>
+          <p className="text-[11px] text-[#D9C79A]">{spot.manual ? t.manual : new Date(spot.at).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" })}</p></div></div>)}
+      <nav aria-label={t.cityLbl} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">{CITIES.map((c) => (<Link key={c} href={`/${l}?city=${c}`} scroll={false} className={`press flex-none rounded-full px-4 py-2.5 text-sm font-semibold ${c === city ? "bg-ink text-paper" : "bg-chip"}`}>{cn(c)}</Link>))}</nav>
+      {!cur ? <p className="rounded-2xl border border-line bg-card p-5 text-sm text-mute">{t.none}</p> : (<>
+        <section className="goldcard animate-up relative overflow-hidden rounded-[28px] p-5 shadow-[0_18px_40px_-18px_rgba(168,123,30,.7)]">
+          <div className="pointer-events-none absolute -end-10 -top-10 h-40 w-40 rounded-full bg-white/25 blur-2xl" />
+          <div className="flex items-center justify-between"><p className="text-sm font-bold">{t.k24} · {cn(city)}</p><span className="rounded-full bg-black/10 px-3 py-1 text-xs font-bold">{t.per}</span></div>
+          <p className="mt-2 text-[44px] font-extrabold leading-none tracking-tight"><CountUp to={cur.gold24} /></p>
+          <div className="mt-2 flex items-center justify-between text-[13px] font-bold">
+            <span dir="ltr" className="num">{diff === 0 ? t.unchanged : `${diff > 0 ? "▲" : "▼"} Rs ${fmt(Math.abs(diff))} (${Math.abs(pct).toFixed(2)}%)`}</span>
+            <span className="font-semibold opacity-80">{t.updated} <bdi dir="ltr">{fmtT(cur.published_at)}</bdi></span></div>
+          {hist.length > 1 && <div className="-mx-1 mt-3 text-[#2A1D04]"><Spark data={hist.map((h) => h.gold24)} h={56} stroke="#2A1D04" /></div>}
         </section>
-        <div className="flex flex-col gap-2">
-          {CARATS.map((k) => { const p = caratPrice(cur.gold24, k, adjOf(cur, k)); const o = prev ? caratPrice(prev.gold24, k, adjOf(prev, k)) : undefined; return (
-            <div key={k} className="flex h-[52px] items-center justify-between rounded-2xl bg-white px-4"><div><p className="font-bold">{l === "ur" ? `${k} قیراط` : `${k}K`}</p><p className="text-xs text-mute">{t.per}</p></div><p className="flex items-center gap-2"><span className={`text-xs ${col(p, o)}`}>{arrow(p, o)}</span><span className="num text-lg font-bold">Rs {fmt(p)}</span></p></div>); })}
-          <div className="flex h-[52px] items-center justify-between rounded-2xl bg-white px-4"><div><p className="font-bold">{t.silver}</p><p className="text-xs text-mute">{t.per}</p></div><p className="flex items-center gap-2"><span className={`text-xs ${col(cur.silver, prev?.silver)}`}>{arrow(cur.silver, prev?.silver)}</span><span className="num text-lg font-bold">Rs {fmt(cur.silver)}</span></p></div>
-        </div></>)}
+        <CaratRows rows={rows} units={{ tola: t.per, g10: t.per10, g: t.perG }} perLabel={t.per} />
+        <p className="-mt-1 text-center text-xs text-mute">{t.tap}</p>
+        <ShareBar city={city} label={t.sharet} dl={t.dl} text={`Sarafa24 – ${city}\n24K: Rs ${fmt(cur.gold24)}\n22K: Rs ${fmt(caratPrice(cur.gold24, 22, adjOf(cur, 22)))}\nSilver: Rs ${fmt(cur.silver)}\n(per tola)`} /></>)}
+      <section><h2 className="mb-2 text-sm font-bold text-mute">{t.tools}</h2>
+        <div className="grid grid-cols-3 gap-2.5">{tools.map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[13px] font-bold">{name}</span></Link>))}</div></section>
+      <section className="rounded-3xl bg-sand p-5">
+        <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-gold"><Icon n="gem" /></span><div><p className="text-[16px] font-extrabold">{t.promo}</p><p className="text-xs text-mute">{t.promo2}</p></div></div>
+        <div className="mt-4 grid grid-cols-2 gap-2.5">
+          <a href={`https://wa.me/${SHOP.wa}`} className="press flex items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-paper"><Icon n="wa" s={18} />{t.wa}</a>
+          <a href={SHOP.map} className="press flex items-center justify-center gap-2 rounded-full bg-card py-3 text-sm font-bold"><Icon n="pin" s={18} />{t.visit}</a></div></section>
+      {spot && !spot.manual && <a href="https://metalcharts.org" rel="noopener" className="text-center text-[11px] text-mute">{t.credit}</a>}
       <p className="text-center text-xs text-mute">{t.note}</p>
-      <div className="flex items-center justify-between rounded-2xl bg-sand px-4 py-3"><div><p className="text-[15px] font-extrabold">{t.promo}</p><p className="text-xs">{t.promo2}</p></div>
-        <a href="https://wa.me/923009665770" className="rounded-full bg-ink px-4 py-3 text-sm font-bold text-white">{t.wa}</a></div>
-    </main>);
+    </Page></>);
 }
