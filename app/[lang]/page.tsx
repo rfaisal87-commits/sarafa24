@@ -28,7 +28,8 @@ export default async function Rates({ params, searchParams }: P) {
   const pct = cur && prev && prev.gold24 ? (diff / prev.gold24) * 100 : 0;
   const rows = cur ? [...CARATS.map((k) => ({ key: `${k}K`, label: l === "ur" ? `${k} قیراط` : `${k} carat`, price: caratPrice(cur.gold24, k, adjOf(cur, k)), prev: prev ? caratPrice(prev.gold24, k, adjOf(prev, k)) : undefined })),
     { key: "Ag", label: t.silver, price: cur.silver, prev: prev?.silver }] : [];
-  const tools = [["calculator", "calc", t.calc, t.calcD], ["zakat", "zakat", t.zakat, t.zakatD], ["vault", "vault", t.vault, t.vaultD]] as const;
+  const tools = [["calculator", "calc", t.calc], ["zakat", "zakat", t.zakat], ["vault", "vault", t.vault], ["alerts", "bell", t.alertsShort]] as const;
+  const g = hist.map((h) => h.gold24); const lo = g.length ? Math.min(...g) : 0, hi = g.length ? Math.max(...g) : 0; const pos = cur && hi > lo ? Math.min(1, Math.max(0, (cur.gold24 - lo) / (hi - lo))) : null;
   return (<>
     <Header lang={l} city={city} wide />
     <Page wide>
@@ -49,10 +50,14 @@ export default async function Rates({ params, searchParams }: P) {
         </section>
         <CaratRows rows={rows} units={{ tola: t.per, g10: t.per10, g: t.perG }} perLabel={t.per} />
         <p className="-mt-1 text-center text-xs text-mute md:col-span-2">{t.tap}</p>
+        {pos !== null && hist.length >= 3 && (<section className="rounded-2xl border border-line bg-card p-4 md:col-span-2"><p className="text-sm font-bold">{t.rangeT}</p>
+          <div className="relative mt-3 h-2.5 rounded-full bg-gradient-to-r from-emerald-400/70 via-amber-300/70 to-red-400/70"><span className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-card bg-ink" style={{ left: `${pos * 100}%` }} /></div>
+          <div dir="ltr" className="num mt-2 flex justify-between text-xs text-mute"><span>{t.rLow} {fmt(lo)}</span><span>{t.rHigh} {fmt(hi)}</span></div>
+          <p className="mt-1 text-sm font-semibold">{pos < 0.25 ? t.rNearLow : pos > 0.75 ? t.rNearHigh : t.rMid}</p><p className="mt-0.5 text-xs text-mute">{t.rNote}</p></section>)}
         <ShareBar city={city} label={t.sharet} dl={t.dl} text={`Sarafa24 – ${city}\n24K: Rs ${fmt(cur.gold24)}\n22K: Rs ${fmt(caratPrice(cur.gold24, 22, adjOf(cur, 22)))}\nSilver: Rs ${fmt(cur.silver)}\n(per tola)`} /></>)}
       <section className="md:col-span-2"><h2 className="mb-2 text-sm font-bold text-mute">{t.tools}</h2>
-        <div className="grid grid-cols-3 gap-2.5">{tools.map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[13px] font-bold">{name}</span></Link>))}</div></section>
+        <div className="grid grid-cols-4 gap-2">{tools.map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[12px] font-bold">{name}</span></Link>))}</div></section>
       <section className="rounded-3xl bg-sand p-5 md:col-span-2">
         <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-gold"><Icon n="gem" /></span><div><p className="text-[16px] font-extrabold">{t.promo}</p><p className="text-xs text-mute">{t.promo2}</p></div></div>
         <div className="mt-4 grid grid-cols-2 gap-2.5">

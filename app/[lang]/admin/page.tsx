@@ -27,7 +27,8 @@ export default function Admin() {
     if (old && Math.abs(n(g24) - old) / old > 0.05 && !warn) { setWarn(true); return setMsg(`The 24K rate changed by more than 5% (was Rs ${fmt(old)}). Check it, then press Publish again to confirm.`); }
     const row = { gold24: n(g24), silver: n(silver), adj22: n(adj[22]), adj21: n(adj[21]), adj18: n(adj[18]), spot_manual: n(spot) || null };
     const { error } = await sb.from("rates").insert((all ? [...CITIES] : [city]).map((c) => ({ ...row, city: c })));
-    setWarn(false); setMsg(error ? `Not published: ${error.message}` : all ? "Published to all cities." : `Published for ${city}.`);
+    setWarn(false); const ok = all ? "Published to all cities." : `Published for ${city}.`; setMsg(error ? `Not published: ${error.message}` : ok);
+    if (!error) { const { data: ses } = await sb.auth.getSession(); fetch("/api/notify", { method: "POST", headers: { Authorization: `Bearer ${ses.session?.access_token}`, "content-type": "application/json" }, body: JSON.stringify({ cities: all ? [...CITIES] : [city] }) }).then((r) => r.json()).then((j) => setMsg(`${ok} Alerts sent: ${j.sent ?? 0}`)).catch(() => {}); }
   }
   if (!user) return (<main className="mx-auto flex w-full flex-col gap-3 px-5 py-8 md:max-w-2xl"><h1 className="text-3xl font-extrabold">Admin</h1>
     <input className={box} type="email" placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)} />
