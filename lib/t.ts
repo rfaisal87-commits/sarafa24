@@ -59,6 +59,6 @@ const ur: Dict = {
 };
 export const T = { en: en as unknown as Dict, ur } as const;
 export const CITY_UR: Record<string, string> = { Faisalabad: "فیصل آباد", Lahore: "لاہور", Karachi: "کراچی", Islamabad: "اسلام آباد", Multan: "ملتان", Peshawar: "پشاور" };
-export const SHOP = { wa: "923009665770", tel: "+924118717508", map: "https://maps.google.com/?q=Chase+Up+Plaza+Satiana+Road+Faisalabad" };
+export const SHOP = { wa: "923009665770", tel: "+924118717508", map: "https://maps.app.goo.gl/q1Jm1xKRuZLCfXZc7" };
 export type L = "en" | "ur";
 export const toL = (s: string): L => (s === "ur" ? "ur" : "en");
