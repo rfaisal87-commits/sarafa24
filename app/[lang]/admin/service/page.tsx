@@ -14,7 +14,7 @@ function View({ sb }: { sb: DB }) {
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const next = async (r: P) => { const d = new Date(); d.setMonth(d.getMonth() + 6); await sb.from("purchases").update({ service_due: d.toISOString().slice(0, 10), reminded_at: new Date().toISOString() }).eq("id", r.id); load(); };
   const today = new Date().toISOString().slice(0, 10);
-  return (<><p className="text-sm text-mute">Customers whose jewellery is due for a check or cleaning (now or within 30 days). Message them on WhatsApp, then tap "Done" to move the next service 6 months ahead.</p>
+  return (<><p className="text-sm text-mute">Customers whose jewellery is due for a check or cleaning (now or within 30 days). Message them on WhatsApp, then tap &quot;Done&quot; to move the next service 6 months ahead.</p>
     {rows.length === 0 && <p className="text-center text-sm text-mute">No services due.</p>}
     {rows.map((r) => { const w = who[r.user_id]; const late = r.service_due <= today; return (
       <div key={r.id} className="rounded-2xl border border-line bg-card p-3.5"><div className="flex items-start justify-between"><div><p className="font-bold">{w?.name ?? "Customer"} <span dir="ltr" className="text-xs font-semibold text-mute">{w?.mobile}</span></p><p className="text-sm">{r.item} · bought {r.purchased_at}</p>{r.reminded_at && <p className="text-xs text-mute">Last reminded {r.reminded_at.slice(0, 10)}</p>}</div>
