@@ -8,11 +8,11 @@ function Bar({ lang, labels }: { lang: string; labels: Record<string, string> })
   const path = usePathname() ?? ""; const sp = useSearchParams(); const city = sp.get("city");
   const rest = path.replace(new RegExp(`^/${lang}`), "") || "";
   return (
-    <nav className="glass fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-line pb-[env(safe-area-inset-bottom)]">
-      <ul className="grid grid-cols-5">
+    <nav className="glass fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-line pb-[env(safe-area-inset-bottom)] md:bottom-auto md:top-0 md:max-w-none md:border-b md:border-t-0 md:pb-0">
+      <ul className="grid grid-cols-5 md:mx-auto md:flex md:max-w-4xl md:justify-center md:gap-2">
         {TABS.map(([k, href]) => { const on = href === "" ? rest === "" : rest.startsWith(href); return (
           <li key={k}><Link href={`/${lang}${href}${city && (k === "rates" || k === "trends" || k === "vault") ? `?city=${city}` : ""}`} aria-current={on ? "page" : undefined}
-            className={`press flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold ${on ? "text-gold" : "text-mute"}`}>
+            className={`press flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold md:flex-row md:gap-2 md:px-4 md:py-2 md:text-sm ${on ? "text-gold" : "text-mute"}`}>
             <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${on ? "bg-sand" : ""}`}><Icon n={k} s={21} w={on ? 2.2 : 1.8} /></span>{labels[k]}</Link></li>); })}
       </ul>
     </nav>);

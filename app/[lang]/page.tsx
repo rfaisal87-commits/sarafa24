@@ -30,14 +30,14 @@ export default async function Rates({ params, searchParams }: P) {
     { key: "Ag", label: t.silver, price: cur.silver, prev: prev?.silver }] : [];
   const tools = [["calculator", "calc", t.calc, t.calcD], ["zakat", "zakat", t.zakat, t.zakatD], ["vault", "vault", t.vault, t.vaultD]] as const;
   return (<>
-    <Header lang={l} city={city} />
-    <Page>
-      {spot && (<div className="animate-up flex items-center justify-between rounded-2xl bg-[#1D1D1F] px-4 py-3 text-white dark:bg-[#202024]">
+    <Header lang={l} city={city} wide />
+    <Page wide>
+      {spot && (<div className="animate-up flex items-center justify-between rounded-2xl md:col-span-2 bg-[#1D1D1F] px-4 py-3 text-white dark:bg-[#202024]">
         <div><p className="text-[11px] font-semibold text-[#D9C79A]">{t.spot}</p><p dir="ltr" className="num text-[22px] font-extrabold">${spot.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
         <div className="text-end"><p dir="ltr" className={`num text-sm font-bold ${spot.changePct < 0 ? "text-[#F2A199]" : "text-[#7FD6A0]"}`}>{spot.manual ? "" : `${spot.changePct < 0 ? "▼" : "▲"} ${Math.abs(spot.changePct).toFixed(2)}%`}</p>
           <p className="text-[11px] text-[#D9C79A]">{spot.manual ? t.manual : new Date(spot.at).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" })}</p></div></div>)}
-      <nav aria-label={t.cityLbl} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">{CITIES.map((c) => (<Link key={c} href={`/${l}?city=${c}`} scroll={false} className={`press flex-none rounded-full px-4 py-2.5 text-sm font-semibold ${c === city ? "bg-ink text-paper" : "bg-chip"}`}>{cn(c)}</Link>))}</nav>
-      {!cur ? <p className="rounded-2xl border border-line bg-card p-5 text-sm text-mute">{t.none}</p> : (<>
+      <nav aria-label={t.cityLbl} className="md:col-span-2 -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">{CITIES.map((c) => (<Link key={c} href={`/${l}?city=${c}`} scroll={false} className={`press flex-none rounded-full px-4 py-2.5 text-sm font-semibold ${c === city ? "bg-ink text-paper" : "bg-chip"}`}>{cn(c)}</Link>))}</nav>
+      {!cur ? <p className="md:col-span-2 rounded-2xl border border-line bg-card p-5 text-sm text-mute">{t.none}</p> : (<>
         <section className="goldcard animate-up relative overflow-hidden rounded-[28px] p-5 shadow-[0_18px_40px_-18px_rgba(168,123,30,.7)]">
           <div className="pointer-events-none absolute -end-10 -top-10 h-40 w-40 rounded-full bg-white/25 blur-2xl" />
           <div className="flex items-center justify-between"><p className="text-sm font-bold">{t.k24} · {cn(city)}</p><span className="rounded-full bg-black/10 px-3 py-1 text-xs font-bold">{t.per}</span></div>
@@ -48,17 +48,17 @@ export default async function Rates({ params, searchParams }: P) {
           {hist.length > 1 && <div className="-mx-1 mt-3 text-[#2A1D04]"><Spark data={hist.map((h) => h.gold24)} h={56} stroke="#2A1D04" /></div>}
         </section>
         <CaratRows rows={rows} units={{ tola: t.per, g10: t.per10, g: t.perG }} perLabel={t.per} />
-        <p className="-mt-1 text-center text-xs text-mute">{t.tap}</p>
+        <p className="-mt-1 text-center text-xs text-mute md:col-span-2">{t.tap}</p>
         <ShareBar city={city} label={t.sharet} dl={t.dl} text={`Sarafa24 – ${city}\n24K: Rs ${fmt(cur.gold24)}\n22K: Rs ${fmt(caratPrice(cur.gold24, 22, adjOf(cur, 22)))}\nSilver: Rs ${fmt(cur.silver)}\n(per tola)`} /></>)}
-      <section><h2 className="mb-2 text-sm font-bold text-mute">{t.tools}</h2>
+      <section className="md:col-span-2"><h2 className="mb-2 text-sm font-bold text-mute">{t.tools}</h2>
         <div className="grid grid-cols-3 gap-2.5">{tools.map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[13px] font-bold">{name}</span></Link>))}</div></section>
-      <section className="rounded-3xl bg-sand p-5">
+      <section className="rounded-3xl bg-sand p-5 md:col-span-2">
         <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-gold"><Icon n="gem" /></span><div><p className="text-[16px] font-extrabold">{t.promo}</p><p className="text-xs text-mute">{t.promo2}</p></div></div>
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <a href={`https://wa.me/${SHOP.wa}`} className="press flex items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-paper"><Icon n="wa" s={18} />{t.wa}</a>
           <a href={SHOP.map} className="press flex items-center justify-center gap-2 rounded-full bg-card py-3 text-sm font-bold"><Icon n="pin" s={18} />{t.visit}</a></div></section>
-      {spot && !spot.manual && <a href="https://metalcharts.org" rel="noopener" className="text-center text-[11px] text-mute">{t.credit}</a>}
-      <p className="text-center text-xs text-mute">{t.note}</p>
+      {spot && !spot.manual && <a href="https://metalcharts.org" rel="noopener" className="text-center text-[11px] text-mute md:col-span-2">{t.credit}</a>}
+      <p className="text-center text-xs text-mute md:col-span-2">{t.note}</p>
     </Page></>);
 }
