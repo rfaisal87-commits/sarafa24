@@ -6,8 +6,9 @@ export const metadata: Metadata = { metadataBase: new URL(base), title: { defaul
 export const viewport: Viewport = { themeColor: "#D4A73C", width: "device-width", initialScale: 1 };
 export default async function Root({ children }: { children: React.ReactNode }) {
   const ur = (await headers()).get("x-lang") === "ur"; const font = ur ? "Noto+Naskh+Arabic" : "Inter";
+  const fam = ur ? font : `${font}:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600..800`;
   return (<html lang={ur ? "ur" : "en"} dir={ur ? "rtl" : "ltr"} suppressHydrationWarning><head>
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${font}:wght@400;600;700;800&display=swap`} />
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${ur ? `${font}:wght@400;600;700;800` : fam}&display=swap`} />
     <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}` }} /></head><body>{children}</body></html>);
 }

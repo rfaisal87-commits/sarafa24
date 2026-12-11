@@ -7,6 +7,7 @@ const headers = [
 ];
 export default {
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/api/share": ["./app/api/share/*.woff"] },
   async headers() { return [{ source: "/(.*)", headers }, { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] }]; },
   async rewrites() { return [{ source: "/:lang(en|ur)/gold-rate-in-:city", destination: "/:lang?city=:city" }]; },
   async redirects() { return [{ source: "/", destination: "/en", permanent: false }]; },

@@ -1,6 +1,6 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-:root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#1D1D1F;--mute:#6B6B6B;--line:#E8E4DA;--chip:#EFECE4;--sand:#F3EBDA;--gold:#8A6A25}
-.dark{--bg:#0E0E10;--card:#19191C;--ink:#F5F5F7;--mute:#9C9CA3;--line:#2A2A2E;--chip:#25252A;--sand:#2B2518;--gold:#D9B35F}
+:root{--bg:#FAF8F3;--card:#FFFFFF;--ink:#1D1B16;--mute:#5C5850;--line:#E7E1D3;--chip:#EFEADD;--sand:#F4ECD9;--gold:#7A5A17}
+.dark{--bg:#0F0D0A;--card:#1A1712;--ink:#F6F1E7;--mute:#A8A193;--line:#2E291F;--chip:#27221A;--sand:#2E2615;--gold:#DDB75E}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .num{font-variant-numeric:tabular-nums}
@@ -11,3 +11,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f),system-ui,sans-s
 .press{transition:transform .15s ease}.press:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 [dir=rtl] .flip{transform:scaleX(-1)}
+
+h1{font-family:var(--fd,var(--f)),system-ui,sans-serif}
+.ph{background:repeating-linear-gradient(135deg,var(--sand) 0 10px,color-mix(in srgb,var(--sand) 70%,var(--line)) 10px 11px);color:var(--gold)}
+[dir=rtl] body,[dir=rtl]{line-height:1.8}
+[dir=rtl] .text-xs{font-size:.8125rem;line-height:1.7}
+[dir=rtl] .text-sm{font-size:.9375rem;line-height:1.75}
+[dir=rtl] .text-\[11px\]{font-size:12.5px}
+[dir=rtl] .text-\[12px\],[dir=rtl] .text-\[13px\]{font-size:13.5px}

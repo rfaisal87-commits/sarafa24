@@ -6,6 +6,7 @@ import { Suspense } from "react";
 const TABS = [["rates", ""], ["trends", "/trends"], ["vault", "/vault"], ["learn", "/learn"], ["showroom", "/showroom"]] as const;
 function Bar({ lang, labels }: { lang: string; labels: Record<string, string> }) {
   const path = usePathname() ?? ""; const sp = useSearchParams(); const city = sp.get("city");
+  if (path.includes("/admin")) return null;
   const rest = path.replace(new RegExp(`^/${lang}`), "") || "";
   return (
     <nav className="glass fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-line pb-[env(safe-area-inset-bottom)] md:bottom-auto md:top-0 md:max-w-none md:border-b md:border-t-0 md:pb-0">

@@ -9,6 +9,7 @@ import CountUp from "@/components/CountUp";
 import Spark from "@/components/Spark";
 import CaratRows from "@/components/CaratRows";
 import Icon from "@/components/Icon";
+import CityPicker from "@/components/CityPicker";
 import ShareBar from "@/components/ShareBar";
 export const revalidate = 60;
 type P = { params: Promise<{ lang: string }>; searchParams: Promise<{ city?: string }> };
@@ -35,11 +36,11 @@ export default async function Rates({ params, searchParams }: P) {
     <Page wide>
       <h2 className="sr-only">{l === "ur" ? `${CITY_UR[city]} میں آج سونے چاندی کا بھاؤ` : `Gold and silver rate in ${city} today`}</h2>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "JewelryStore", name: "Pure Gold Jewellers", telephone: "+92-300-9665770", address: { "@type": "PostalAddress", streetAddress: "Shop 5, Chase Up Plaza, Satiana Road", addressLocality: "Faisalabad", addressCountry: "PK" } }).replace(/</g, "\\u003c") }} />
-      {spot && (<div className="animate-up flex items-center justify-between rounded-2xl md:col-span-2 bg-[#1D1D1F] px-4 py-3 text-white dark:bg-[#202024]">
-        <div><p className="text-[11px] font-semibold text-[#D9C79A]">{t.spot}</p><p dir="ltr" className="num text-[22px] font-extrabold">${spot.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
-        <div className="text-end"><p dir="ltr" className={`num text-sm font-bold ${spot.changePct < 0 ? "text-[#F2A199]" : "text-[#7FD6A0]"}`}>{spot.manual ? "" : `${spot.changePct < 0 ? "▼" : "▲"} ${Math.abs(spot.changePct).toFixed(2)}%`}</p>
-          <p className="text-[11px] text-[#D9C79A]">{spot.manual ? t.manual : new Date(spot.at).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" })}</p></div></div>)}
-      <nav aria-label={t.cityLbl} className="md:col-span-2 -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">{CITIES.map((c) => (<Link key={c} href={`/${l}?city=${c}`} scroll={false} className={`press flex-none rounded-full px-4 py-2.5 text-sm font-semibold ${c === city ? "bg-ink text-paper" : "bg-chip"}`}>{cn(c)}</Link>))}</nav>
+      {spot && (<div className="animate-up flex items-center justify-between rounded-2xl border border-line md:col-span-2 bg-card px-4 py-2.5">
+        <div><p className="text-[11px] font-semibold text-mute">{t.spot}</p><p dir="ltr" className="num text-lg font-extrabold">${spot.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
+        <div className="text-end"><p dir="ltr" className={`num text-sm font-bold ${spot.changePct < 0 ? "text-red-600 dark:text-[#F2A199]" : "text-emerald-700 dark:text-[#7FD6A0]"}`}>{spot.manual ? "" : `${spot.changePct < 0 ? "▼" : "▲"} ${Math.abs(spot.changePct).toFixed(2)}%`}</p>
+          <p className="text-[11px] text-mute">{spot.manual ? t.manual : new Date(spot.at).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" })}</p></div></div>)}
+      <CityPicker className="md:col-span-2" label={t.cityLbl} current={cn(city)} items={CITIES.map((c) => ({ name: cn(c), href: `/${l}?city=${c}`, on: c === city }))} />
       {!cur ? <p className="md:col-span-2 rounded-2xl border border-line bg-card p-5 text-sm text-mute">{t.none}</p> : (<>
         <section className="goldcard animate-up relative overflow-hidden rounded-[28px] p-5 shadow-[0_18px_40px_-18px_rgba(168,123,30,.7)]">
           <div className="pointer-events-none absolute -end-10 -top-10 h-40 w-40 rounded-full bg-white/25 blur-2xl" />
@@ -61,9 +62,9 @@ export default async function Rates({ params, searchParams }: P) {
         <div className="grid grid-cols-4 gap-2">{tools.map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[12px] font-bold">{name}</span></Link>))}</div></section>
       <section className="md:col-span-2"><h2 className="mb-2 text-sm font-bold text-mute">{t.services}</h2>
-        <div className={`grid gap-2 ${lockOn ? "grid-cols-3" : "grid-cols-2"}`}>{([["purchases", "vault", t.purchasesT], ["visit", "pin", t.visitT], ...(lockOn ? [["lock", "shield", t.lockT]] : [])] as const).map(([href, ic, name]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex flex-col items-center gap-2 rounded-2xl border border-line bg-card px-2 py-4 text-center"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-gold"><Icon n={ic} s={22} /></span><span className="text-[12px] font-bold">{name}</span></Link>))}</div></section>
-      <section className="rounded-3xl bg-sand p-5 md:col-span-2">
-        <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-gold"><Icon n="gem" /></span><div><p className="text-[16px] font-extrabold">{t.promo}</p><p className="text-xs text-mute">{t.promo2}</p></div></div>
+        <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">{([["purchases", "vault", t.purchasesT, t.purchasesD], ["visit", "pin", t.visitT, t.visitD], ...(lockOn ? [["lock", "shield", t.lockT, t.lockD]] : [])] as const).map(([href, ic, name, d]) => (<Link key={href} href={`/${l}/${href}?city=${city}`} className="press flex items-center gap-3 px-4 py-3.5"><span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-sand text-gold"><Icon n={ic} s={20} /></span><span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">{name}</span><span className="block truncate text-xs text-mute">{d}</span></span><Icon n="chev" s={18} className="flip flex-none text-mute" /></Link>))}</div></section>
+      <section className="rounded-3xl border border-[#D4A73C]/50 bg-sand p-5 md:col-span-2">
+        <div className="flex items-center gap-3"><span className="flex h-12 w-12 flex-none items-center justify-center rounded-full border-2 border-[#D4A73C] bg-card text-[11px] font-extrabold tracking-wide text-gold">IGI</span><div><p className="text-[16px] font-extrabold">{t.promo}</p><p className="text-xs text-mute">{t.promo2}</p></div></div>
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <a href={`https://wa.me/${SHOP.wa}`} className="press flex items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-paper"><Icon n="wa" s={18} />{t.wa}</a>
           <a href={SHOP.map} className="press flex items-center justify-center gap-2 rounded-full bg-card py-3 text-sm font-bold"><Icon n="pin" s={18} />{t.visit}</a></div></section>

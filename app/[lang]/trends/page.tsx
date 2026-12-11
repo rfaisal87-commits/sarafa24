@@ -4,7 +4,8 @@ import { T, CITY_UR, toL } from "@/lib/t";
 import { CITIES, cityOf, fmt } from "@/lib/rates";
 import { history } from "@/lib/data";
 import { Header, Page } from "@/components/Shell";
-import Spark from "@/components/Spark";
+import CityPicker from "@/components/CityPicker";
+import TrendChart from "@/components/TrendChart";
 export const revalidate = 300;
 export const metadata: Metadata = { title: "Gold price trend in Pakistan" };
 type P = { params: Promise<{ lang: string }>; searchParams: Promise<{ city?: string; range?: string; m?: string }> };
@@ -20,7 +21,7 @@ export default async function Trends({ params, searchParams }: P) {
   const day = (d: string) => new Date(d).toLocaleDateString("en-PK", { day: "numeric", month: "short", timeZone: "Asia/Karachi" });
   return (<><Header lang={l} title={t.trendsT} sub={cn(city)} city={city} />
     <Page>
-      <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">{CITIES.map((c) => <Link key={c} href={q({ city: c })} className={chip(c === city)}>{cn(c)}</Link>)}</div>
+      <CityPicker label={t.cityLbl} current={cn(city)} items={CITIES.map((c) => ({ name: cn(c), href: q({ city: c }), on: c === city }))} />
       <div className="flex flex-wrap gap-2"><Link href={q({ m: "gold24" })} className={chip(metal === "gold24")}>{t.k24}</Link><Link href={q({ m: "silver" })} className={chip(metal === "silver")}>{t.silver}</Link>
         {([7, 30, 90] as const).map((d) => <Link key={d} href={q({ range: String(d) })} className={chip(range === d)}>{d === 7 ? t.d7 : d === 30 ? t.d30 : t.d90}</Link>)}</div>
       <section className="animate-up rounded-3xl border border-line bg-card p-5">
@@ -28,7 +29,7 @@ export default async function Trends({ params, searchParams }: P) {
           <p className="text-sm font-semibold text-mute">{t.per}</p>
           <p dir="ltr" className="num text-3xl font-extrabold">Rs {fmt(vals[vals.length - 1])}</p>
           <p dir="ltr" className={`num text-sm font-bold ${ch >= 0 ? "text-emerald-600" : "text-red-500"}`}>{ch >= 0 ? "▲" : "▼"} Rs {fmt(Math.abs(ch))} ({Math.abs(chp).toFixed(2)}%)</p>
-          <div className="mt-4 text-gold"><Spark data={vals} h={190} big stroke="currentColor" /></div>
+          <div className="mt-4"><TrendChart data={h.map((x) => ({ v: x[metal], at: x.at }))} /></div>
           <div dir="ltr" className="mt-1 flex justify-between text-[11px] text-mute"><span>{day(h[0].at)}</span><span>{day(h[h.length - 1].at)}</span></div></>)}
       </section>
       {vals.length > 1 && <div className="grid grid-cols-3 gap-2.5">{[[t.high, hi], [t.low, lo], [t.change, ch]].map(([a, b]) => (<div key={a as string} className="rounded-2xl border border-line bg-card p-3 text-center"><p className="text-xs text-mute">{a}</p><p dir="ltr" className="num mt-1 text-[15px] font-extrabold">{(b as number) < 0 ? "-" : ""}{fmt(Math.abs(b as number))}</p></div>))}</div>}
