@@ -18,5 +18,7 @@ export default function AccountView({ t, lang }: { t: Record<string, string>; la
       <a href={`https://wa.me/?text=${encodeURIComponent(`${t.inviteMsg} https://sarafa24.vercel.app/${lang}?ref=${profile.ref_code}`)}`} className="press mt-3 block rounded-full bg-ink py-3 text-center font-bold text-paper">{t.inviteBtn}</a></div>}
     <button onClick={() => sb.auth.signOut()} className="press rounded-full bg-chip py-3 font-bold">{t.signout}</button>
     <button onClick={wipe} className={`press rounded-full py-3 text-sm font-bold ${sure ? "bg-red-600 text-white" : "bg-chip text-red-600"}`}>{sure ? t.delSure : t.delData}</button>
+    <Link href={`/${lang}/feedback`} className="press rounded-full bg-chip py-3 text-center font-bold">{t.fFeedL}</Link>
+    <Link href={`/${lang}/help`} className="text-center text-sm font-semibold text-mute underline">{t.helpL}</Link>
     <Link href={`/${lang}/privacy`} className="text-center text-sm font-semibold text-mute underline">{t.privacyL}</Link></>);
 }

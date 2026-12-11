@@ -68,6 +68,6 @@ export default async function Rates({ params, searchParams }: P) {
           <a href={`https://wa.me/${SHOP.wa}`} className="press flex items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-paper"><Icon n="wa" s={18} />{t.wa}</a>
           <a href={SHOP.map} className="press flex items-center justify-center gap-2 rounded-full bg-card py-3 text-sm font-bold"><Icon n="pin" s={18} />{t.visit}</a></div></section>
       {spot && !spot.manual && <a href="https://metalcharts.org" rel="noopener" className="text-center text-[11px] text-mute md:col-span-2">{t.credit}</a>}
-      <p className="text-center text-xs text-mute md:col-span-2">{t.note}</p>
+      <p className="text-center text-xs text-mute md:col-span-2">{t.note} · <Link href={`/${l}/feedback`} className="underline">{t.fFeedL}</Link> · <Link href={`/${l}/help`} className="underline">{t.helpL}</Link></p>
     </Page></>);
 }
