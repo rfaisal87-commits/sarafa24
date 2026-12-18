@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { CITIES } from "@/lib/rates";
 import { CITY_UR } from "@/lib/t";
 import { enablePush, isIOS, isStandalone, pushSupported } from "@/lib/push";
+import Link from "next/link";
 import Icon from "./Icon";
 type A = { id: string; city: string; metal: "gold24" | "silver"; direction: "below" | "above"; price: number; active: boolean };
 const f = (n: number) => Math.round(n).toLocaleString("en-PK");
@@ -28,6 +29,7 @@ export default function AlertsView({ t, lang, defCity }: { t: Record<string, str
       <input inputMode="numeric" dir="ltr" placeholder={t.priceLbl} aria-label={t.priceLbl} value={price} onChange={(e) => setPrice(e.target.value)} className={`${inp} num`} />
       <button onClick={create} className="press rounded-full bg-ink py-3 font-bold text-paper">{t.createAlert}</button></div>
     {msg && <p className="text-sm font-semibold text-gold">{msg}</p>}
+    <Link href={`/${lang}/visit?city=${city}&kind=gold`} className="press flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4"><span><b className="block text-[15px]">{t.viewT}</b><span className="text-sm text-mute">{t.viewD}</span></span><Icon n="pin" s={22} /></Link>
     {list.length === 0 ? <p className="text-center text-sm text-mute">{t.noAlerts}</p> : list.map((a) => (<div key={a.id} className="flex items-center justify-between rounded-2xl border border-line bg-card p-3.5">
       <div><p className="font-bold">{a.metal === "gold24" ? t.metalG : t.silver} · {cn(a.city)}</p><p className="text-xs text-mute">{a.direction === "below" ? t.below : t.above} <b dir="ltr" className="num">Rs {f(a.price)}</b></p></div>
       <button aria-label={t.del} onClick={async () => { await sb.from("alerts").delete().eq("id", a.id); load(); }} className="press text-mute"><Icon n="trash" s={18} /></button></div>))}</div>);

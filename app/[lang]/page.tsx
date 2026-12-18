@@ -56,6 +56,7 @@ export default async function Rates({ params, searchParams }: P) {
         </section>
         <CaratRows rows={rows} units={{ tola: t.per, g10: t.per10, g: t.perG }} perLabel={t.per} />
         <p className="-mt-1 text-center text-xs text-mute md:col-span-2">{t.tap}</p>
+        <Link href={`/${l}/visit?city=${city}&kind=gold`} className="press flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 md:col-span-2"><span><b className="block text-[15px]">{t.viewT}</b><span className="text-sm text-mute">{t.viewD}</span></span><Icon n="pin" s={22} /></Link>
         {pos !== null && hist.length >= 3 && (<section className="rounded-2xl border border-line bg-card p-4 md:col-span-2"><p className="text-sm font-bold">{t.rangeT}</p>
           <div className="relative mt-3 h-2.5 rounded-full bg-gradient-to-r from-emerald-400/70 via-amber-300/70 to-red-400/70"><span className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-card bg-ink" style={{ left: `${pos * 100}%` }} /></div>
           <div dir="ltr" className="num mt-2 flex justify-between text-xs text-mute"><span>{t.rLow} {fmt(lo)}</span><span>{t.rHigh} {fmt(hi)}</span></div>

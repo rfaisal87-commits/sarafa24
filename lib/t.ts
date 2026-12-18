@@ -27,6 +27,10 @@ const en = {
   androidInstall: "Open your browser menu (three dots) and tap Install app or Add to Home screen.",
   staleRate: "May be out of date. Confirm at the shop.", refreshing: "Updating rates…",
   admin: "Admin",
+  fqT: "Is this quote fair?", fqD: "Enter what the jeweller quoted. We compare it with today's rate.", fqStone: "Stone / diamond cost (Rs)", fqLabor: "Setting labour (Rs)", fqHall: "Hallmark / certificate fee (Rs)", fqQuoted: "Quoted total (Rs)", fqFair: "Our estimate", fqDiff: "Difference", fqOver: "Quote is higher than our estimate", fqUnder: "Quote is lower than our estimate", fqOk: "Quote looks in line", fqSlip: "Share bill-audit slip", fqSlipH: "Bill-audit slip", fqGold: "Gold", fqMaking: "Making", fqWaste: "Wastage", fqRate: "Rate used", fqNote: "Estimate only. Ask the shop for a full itemised bill.",
+  pinT: "Privacy PIN", pinD: "Hide your vault behind a 4-digit PIN on this phone.", pinSet: "Set PIN", pinEnter: "Enter your PIN", pinWrong: "Wrong PIN", pinOff: "Remove PIN", pinNote: "Works only on this device. It keeps casual eyes away. It is not bank-level security.", pinUnlock: "Unlock", pinNew: "Choose a 4-digit PIN", pinLock: "Lock now",
+  brT: "Bridal countdown", brD: "Plan the gold for a wedding. See what to save each month.", brDate: "Wedding date", brTola: "Gold needed (tola)", brSaved: "Saved so far (Rs)", brNeed: "Budget at today's rate", brLeft: "Still to save", brMonths: "months left", brMonthly: "Save each month", brDip: "If the rate falls by Rs 5,000 per tola you save", brSave: "Save plan", brEdit: "Change plan", brPast: "Date has passed", brDays: "days to go",
+  viewT: "Book a 15-minute viewing", viewD: "Come and see it at the shop. We hold your piece.",
 } as const;
 type Dict = { [K in keyof typeof en]: (typeof en)[K] extends string ? string : { [P in keyof (typeof en)[K]]: string } };
 const ur: Dict = {
@@ -58,6 +62,10 @@ const ur: Dict = {
   androidInstall: "براؤزر کا مینو (تین نقطے) کھولیں اور انسٹال ایپ یا ہوم اسکرین پر شامل کریں پر ٹیپ کریں۔",
   staleRate: "پرانا ہو سکتا ہے۔ دکان پر تصدیق کر لیں۔", refreshing: "بھاؤ اپڈیٹ ہو رہے ہیں…",
   admin: "ایڈمن",
+  fqT: "کیا یہ قیمت مناسب ہے؟", fqD: "جیولر نے جو قیمت بتائی وہ لکھیں۔ ہم آج کے بھاؤ سے موازنہ کریں گے۔", fqStone: "نگینے / ہیرے کی قیمت (روپے)", fqLabor: "سیٹنگ کی مزدوری (روپے)", fqHall: "ہال مارک / سرٹیفکیٹ فیس (روپے)", fqQuoted: "بتائی گئی کل قیمت (روپے)", fqFair: "ہمارا اندازہ", fqDiff: "فرق", fqOver: "بتائی گئی قیمت ہمارے اندازے سے زیادہ ہے", fqUnder: "بتائی گئی قیمت ہمارے اندازے سے کم ہے", fqOk: "قیمت ٹھیک لگتی ہے", fqSlip: "بل چیک پرچی شیئر کریں", fqSlipH: "بل چیک پرچی", fqGold: "سونا", fqMaking: "میکنگ", fqWaste: "ویسٹیج", fqRate: "استعمال شدہ بھاؤ", fqNote: "صرف اندازہ ہے۔ دکان سے مکمل تفصیلی بل مانگیں۔",
+  pinT: "پرائیویسی پن", pinD: "اس فون پر تجوری کو 4 ہندسوں کے پن کے پیچھے چھپائیں۔", pinSet: "پن لگائیں", pinEnter: "اپنا پن لکھیں", pinWrong: "غلط پن", pinOff: "پن ہٹائیں", pinNote: "صرف اسی ڈیوائس پر چلتا ہے۔ عام نظروں سے بچاتا ہے۔ بینک جیسی سیکیورٹی نہیں۔", pinUnlock: "کھولیں", pinNew: "4 ہندسوں کا پن چنیں", pinLock: "ابھی بند کریں",
+  brT: "دلہن کا کاؤنٹ ڈاؤن", brD: "شادی کے سونے کی منصوبہ بندی کریں۔ دیکھیں ہر ماہ کتنا جمع کرنا ہے۔", brDate: "شادی کی تاریخ", brTola: "درکار سونا (تولہ)", brSaved: "اب تک جمع (روپے)", brNeed: "آج کے بھاؤ پر بجٹ", brLeft: "ابھی جمع کرنا ہے", brMonths: "ماہ باقی", brMonthly: "ہر ماہ جمع کریں", brDip: "اگر بھاؤ فی تولہ 5,000 روپے گرے تو بچت", brSave: "منصوبہ محفوظ کریں", brEdit: "منصوبہ بدلیں", brPast: "تاریخ گزر چکی", brDays: "دن باقی",
+  viewT: "15 منٹ کے لیے دیکھنے کا وقت", viewD: "دکان پر آ کر دیکھیں۔ ہم آپ کا پیس روک لیتے ہیں۔",
 };
 export const T = { en: en as unknown as Dict, ur } as const;
 export const CITY_UR: Record<string, string> = { Faisalabad: "فیصل آباد", Lahore: "لاہور", Karachi: "کراچی", Islamabad: "اسلام آباد", Multan: "ملتان", Peshawar: "پشاور" };
