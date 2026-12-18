@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { db } from "@/lib/db";
 import { useAuth } from "./useAuth";
 import { normMobile } from "@/lib/phone";
-const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-semibold outline-none focus:border-[#C2A25E]";
+const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-semibold outline-none focus:border-[#D4AF37]";
 export default function FeedbackView({ t, lang, rating0 }: { t: Record<string, string>; lang: string; rating0: number }) {
   const sb = db(); const { profile } = useAuth();
   const [rating, setRating] = useState(rating0); const [cat, setCat] = useState("suggestion"); const [msg, setMsg] = useState(""); const [contact, setContact] = useState(""); const [err, setErr] = useState(""); const [done, setDone] = useState(false); const [gurl, setGurl] = useState(""); const [busy, setBusy] = useState(false);
@@ -22,7 +22,7 @@ export default function FeedbackView({ t, lang, rating0 }: { t: Record<string, s
   return (<div className="flex flex-col gap-4"><p className="text-sm text-mute">{t.feedD}</p>
     <div className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-4">
       <p className="text-sm font-bold">{t.fRate}</p>
-      <div dir="ltr" className="flex justify-center gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} onClick={() => setRating(n === rating ? 0 : n)} aria-label={`${n}`} className={`press text-4xl leading-none ${n <= rating ? "text-[#C2A25E]" : "text-line"}`}>★</button>)}</div>
+      <div dir="ltr" className="flex justify-center gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} onClick={() => setRating(n === rating ? 0 : n)} aria-label={`${n}`} className={`press text-4xl leading-none ${n <= rating ? "text-[#D4AF37]" : "text-line"}`}>★</button>)}</div>
       <p className="text-xs font-bold text-mute">{t.fCat}</p>
       <div className="flex flex-wrap gap-2">{cats.map(([k, l]) => <button key={k} onClick={() => setCat(k)} className={`press rounded-full px-4 py-2 text-sm font-semibold ${cat === k ? "bg-ink text-paper" : "bg-chip"}`}>{l}</button>)}</div>
       <textarea rows={4} maxLength={1000} placeholder={t.fMsg} aria-label={t.fMsg} value={msg} onChange={(e) => setMsg(e.target.value)} className={inp} />

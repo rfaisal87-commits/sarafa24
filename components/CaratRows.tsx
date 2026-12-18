@@ -12,7 +12,7 @@ export default function CaratRows({ rows, units, perLabel }: { rows: RowData[]; 
           <span className="flex items-center gap-3"><span className="flex h-10 min-w-10 items-center justify-center rounded-xl bg-sand px-2 text-sm font-extrabold text-gold">{r.key}</span>
             <span><span className="block text-[15px] font-bold">{r.label}</span><span className="block text-xs text-mute">{perLabel}</span></span></span>
           <span className="flex items-center gap-2"><span className="text-end"><span dir="ltr" className="num block text-lg font-extrabold">Rs {f(r.price)}</span>
-            {d !== 0 && <span dir="ltr" className={`num block text-[11px] font-bold ${d > 0 ? "text-emerald-600" : "text-red-500"}`}>{d > 0 ? "▲" : "▼"} {f(Math.abs(d))}</span>}</span>
+            {d !== 0 && <span dir="ltr" className={`num block text-[11px] font-bold ${d > 0 ? "text-up" : "text-down"}`}>{d > 0 ? "▲" : "▼"} {f(Math.abs(d))}</span>}</span>
             <Icon n="down" s={16} className={`text-mute transition-transform ${on ? "rotate-180" : ""}`} /></span>
         </button>
         <div className={`grid transition-all duration-300 ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}><div className="overflow-hidden">

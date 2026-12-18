@@ -5,14 +5,13 @@ import { latest } from "@/lib/data";
 import { adjOf, caratPrice, fmt } from "@/lib/rates";
 import Icon from "./Icon";
 import { Mark } from "./Shell";
-const Phone = ({ src, alt, className = "" }: { src: string; alt: string; className?: string }) => (
-  <div className={`overflow-hidden rounded-[34px] border-[6px] border-ink bg-ink shadow-[0_30px_60px_-25px_rgba(60,40,0,.55)] ${className}`}><img src={src} alt={alt} width={390} height={844} loading="lazy" className="block h-auto w-full" /></div>);
+import TrustStrip from "./TrustStrip";
 export default async function Landing({ lang }: { lang: "en" | "ur" }) {
   const c = LAND[lang]; const t = T[lang]; const ur = lang === "ur"; const app = `/${lang}`;
   const { cur } = await latest("Faisalabad").catch(() => ({ cur: null }));
   const live = cur ? [[c.k24, cur.gold24], [c.k22, caratPrice(cur.gold24, 22, adjOf(cur, 22))], [c.ag, cur.silver]] as const : null;
   const btn = "press inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold";
-  return (<div dir={c.dir} lang={lang} style={{ ["--f" as string]: ur ? "'Noto Naskh Arabic'" : "'Inter'", ["--fd" as string]: ur ? "'Noto Naskh Arabic'" : "'Cinzel', Georgia" }} className="min-h-screen bg-paper text-ink">
+  return (<div dir={c.dir} lang={lang} style={{ ["--f" as string]: ur ? "var(--font-nastaliq), 'Noto Nastaliq Urdu'" : "var(--font-inter), Inter", ["--fd" as string]: ur ? "var(--font-nastaliq), 'Noto Nastaliq Urdu'" : "var(--font-cinzel), Cinzel, Georgia", lineHeight: ur ? 1.9 : undefined }} className="min-h-screen bg-paper text-ink">
     <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
       <Link href={ur ? "/ur/welcome" : "/"} className="flex items-center gap-2 text-xl font-bold"><Mark />{t.brand}</Link>
       <nav className="hidden items-center gap-6 text-sm font-semibold text-mute md:flex"><a href="#features" className="hover:text-ink">{c.nav[0]}</a><a href="#install" className="hover:text-ink">{c.nav[1]}</a><a href="#faq" className="hover:text-ink">{c.nav[2]}</a></nav>
@@ -24,8 +23,12 @@ export default async function Landing({ lang }: { lang: "en" | "ur" }) {
         <p className="mt-5 max-w-xl text-lg text-mute">{c.sub}</p>
         <div className="mt-7 flex flex-wrap gap-3"><Link href={app} className={`${btn} bg-ink text-paper`}>{c.open}</Link><a href="#install" className={`${btn} bg-chip`}>{c.install}</a></div></div>
       <div className="relative mx-auto flex w-full max-w-sm justify-center md:max-w-none">
-        <Phone src={ur ? "/landing/rates-ur.webp" : "/landing/rates.webp"} alt={ur ? "صرافہ 24 میں آج کے بھاؤ" : "Today's gold rates in Sarafa24"} className="w-[62%] md:w-[58%]" />
-        <Phone src="/landing/calculator.webp" alt={ur ? "زیور کی قیمت کیلکولیٹر" : "Jewellery price calculator"} className="-ms-6 mt-12 hidden w-[52%] sm:block md:-ms-8" /></div></section>
+        {cur && live ? (<div className="goldcard w-full max-w-sm rounded-[28px] p-6 shadow-[0_18px_40px_-18px_rgba(184,148,31,.7)]"><p className="text-sm font-bold">{c.k24} · {ur ? "فیصل آباد" : "Faisalabad"}</p>
+          <p dir="ltr" className="num mt-2 text-[44px] font-extrabold leading-none">Rs {fmt(cur.gold24)}</p>
+          <div className="mt-4 flex flex-col gap-1.5 text-sm font-semibold">{live.slice(1).map(([n, v]) => (<p key={n} className="flex justify-between"><span>{n}</span><span dir="ltr" className="num">Rs {fmt(v)}</span></p>))}</div>
+          <p dir="ltr" className="num mt-3 text-xs font-medium opacity-80">{new Date(cur.published_at).toLocaleString("en-PK", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Karachi" })}</p>
+          {Date.now() - new Date(cur.published_at).getTime() > 4 * 36e5 && <p role="status" className="mt-2 rounded-xl bg-black/15 px-3 py-2 text-xs font-bold">{T[lang].staleBanner}</p>}</div>)
+          : <p className="w-full max-w-sm rounded-2xl border border-line bg-card p-5 text-sm text-mute">{T[lang].none}</p>}</div></section>
 
     {live && <section className="mx-auto max-w-6xl px-5"><div className="goldcard flex flex-wrap items-center justify-between gap-4 rounded-[28px] px-6 py-5">
       <div><p className="text-sm font-bold">{c.live}</p><p className="text-xs opacity-80">{c.liveSub}</p></div>
@@ -41,7 +44,7 @@ export default async function Landing({ lang }: { lang: "en" | "ur" }) {
     <section className="bg-sand"><div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
       <div><h2 className="text-3xl font-bold tracking-tight md:text-4xl">{c.sH}</h2>
         <ol className="mt-8 flex flex-col gap-6">{c.s.map(([h, d], i) => (<li key={h} className="flex gap-4"><span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-ink text-sm font-bold text-paper">{i + 1}</span><div><p className="font-bold">{h}</p><p className="text-sm text-mute">{d}</p></div></li>))}</ol></div>
-      <div className="mx-auto w-full max-w-[260px]"><Phone src="/landing/showroom.webp" alt={ur ? "شوروم" : "Showroom"} /></div></div></section>
+      <div className="mx-auto w-full max-w-sm"><TrustStrip t={T[lang] as never} /></div></div></section>
 
     <section id="install" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-20">
       <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{c.iH}</h2><p className="mt-3 text-mute">{c.iSub}</p>
@@ -49,8 +52,8 @@ export default async function Landing({ lang }: { lang: "en" | "ur" }) {
         {[c.ia, c.ii].map(([n, steps]) => (<div key={n as string} className="rounded-3xl border border-line bg-card p-6"><h3 className="text-lg font-bold">{n as string}</h3><ol className="mt-4 flex flex-col gap-3">{(steps as readonly string[]).map((s, i) => <li key={s} className="flex gap-3 text-sm"><span className="font-bold text-gold">{i + 1}.</span><span>{s}</span></li>)}</ol></div>))}
         <div className="rounded-3xl border border-dashed border-line p-6"><h3 className="text-lg font-bold">{c.stores}</h3><p className="mt-2 text-sm text-mute">{c.storesD}</p><div className="mt-4 flex flex-wrap gap-2">{["Google Play", "App Store"].map((s) => <span key={s} aria-disabled className="rounded-full bg-chip px-4 py-2 text-xs font-bold text-mute">{s} · {c.soon}</span>)}</div></div></div></section>
 
-    <section className="mx-auto max-w-6xl px-5 pb-20"><div className="grid gap-6 rounded-[32px] border border-[#C2A25E]/50 bg-sand p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:p-9">
-      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#C2A25E] bg-card text-sm font-extrabold tracking-wide text-gold">IGI</span>
+    <section className="mx-auto max-w-6xl px-5 pb-20"><div className="grid gap-6 rounded-[32px] border border-[#D4AF37]/50 bg-sand p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:p-9">
+      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-card text-sm font-extrabold tracking-wide text-gold">IGI</span>
       <div><h2 className="text-2xl font-bold">{c.tH}</h2><p className="mt-2 max-w-2xl text-sm text-mute">{c.tD}</p><p className="mt-2 text-sm font-semibold">{t.disc}</p></div>
       <div className="flex flex-wrap gap-2 md:flex-col"><a href={`https://wa.me/${SHOP.wa}`} className={`${btn} bg-ink text-paper`}>{c.wa}</a><a href={SHOP.map} className={`${btn} bg-card`}>{c.visit}</a><a href={`tel:${SHOP.tel}`} className={`${btn} bg-card`}>{c.call}</a></div></div></section>
 
@@ -61,6 +64,6 @@ export default async function Landing({ lang }: { lang: "en" | "ur" }) {
       <p>© Pure Gold Jewellers, Faisalabad</p>
       <nav className="flex flex-wrap gap-x-5 gap-y-2 font-semibold"><Link href={app}>{c.fApp}</Link><Link href={`/${lang}/privacy`}>{c.fPriv}</Link><Link href={`/${lang}/help`}>{c.fHelp}</Link><Link href={`/${lang}/feedback`}>{c.fFeed}</Link></nav>
       <a href="https://metalcharts.org" rel="noopener" className="text-xs">{c.credit}</a></div></footer>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Sarafa24", applicationCategory: "FinanceApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" }, publisher: { "@type": "Organization", name: "Pure Gold Jewellers" } }).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "TolaX", applicationCategory: "FinanceApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" }, publisher: { "@type": "Organization", name: "Pure Gold Jewellers" } }).replace(/</g, "\\u003c") }} />
   </div>);
 }

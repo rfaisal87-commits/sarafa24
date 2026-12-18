@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { useAuth } from "./useAuth";
 import { normMobile } from "@/lib/phone";
 type V = { id: string; kind: string; visit_date: string; slot: string; status: string };
-const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#C2A25E]";
+const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#D4AF37]";
 export default function VisitView({ t, lang, kind0 }: { t: Record<string, string>; lang: string; kind0: string }) {
   const sb = db(); const { profile } = useAuth();
   const [name, setName] = useState(""); const [mobile, setMobile] = useState(""); const [kind, setKind] = useState(kind0); const [date, setDate] = useState(""); const [slot, setSlot] = useState("afternoon"); const [note, setNote] = useState(""); const [msg, setMsg] = useState(""); const [list, setList] = useState<V[]>([]);
@@ -18,6 +18,7 @@ export default function VisitView({ t, lang, kind0 }: { t: Record<string, string
   const kinds = [["gold", t.kGold], ["diamond", t.kDiamond], ["service", t.kService], ["other", t.kOther]]; const slots = [["morning", t.sMorning], ["afternoon", t.sAfternoon], ["evening", t.sEvening]];
   const st: Record<string, string> = { new: t.stNew, confirmed: t.stConfirmed, done: t.stDone, cancelled: t.stCancelled };
   return (<div className="flex flex-col gap-4"><p className="text-sm text-mute">{t.visitD}</p>
+    <button onClick={() => { setKind("gold"); setSlot("afternoon"); setNote(t.viewT); }} className="press rounded-full bg-ink py-3 font-bold text-paper">{t.viewCta}</button>
     <div className="flex flex-col gap-2.5 rounded-3xl border border-line bg-card p-4">
       <input placeholder={t.vName} aria-label={t.vName} value={name} onChange={(e) => setName(e.target.value)} className={inp} />
       <input inputMode="tel" dir="ltr" placeholder={t.vMobile} aria-label={t.vMobile} value={mobile} onChange={(e) => setMobile(e.target.value)} className={inp} />

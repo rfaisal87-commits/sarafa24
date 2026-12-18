@@ -1,6 +1,6 @@
 // Vector illustrations used until real photos are uploaded.
 const G = "url(#ag)";
-const defs = (<defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F4E6C3" /><stop offset=".5" stopColor="#C2A25E" /><stop offset="1" stopColor="#B08D4E" /></linearGradient><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#BFD9E8" /></linearGradient></defs>);
+const defs = (<defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F4E6C3" /><stop offset=".5" stopColor="#D4AF37" /><stop offset="1" stopColor="#B8941F" /></linearGradient><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#BFD9E8" /></linearGradient></defs>);
 const Dia = ({ x, y, s }: { x: number; y: number; s: number }) => (<g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-12 -6L-6 -14H6L12 -6L0 14Z" fill="url(#dg)" stroke="#8FB3C8" strokeWidth="1" /><path d="M-12 -6H12M-6 -14L-3 -6L0 14L3 -6L6 -14" fill="none" stroke="#8FB3C8" strokeWidth=".8" /></g>);
 const ART: Record<string, React.ReactNode> = {
   rings: <><circle cx="60" cy="68" r="26" fill="none" stroke={G} strokeWidth="9" /><circle cx="60" cy="68" r="26" fill="none" stroke="#fff" strokeOpacity=".25" strokeWidth="2" strokeDasharray="4 8" /></>,
@@ -12,7 +12,7 @@ const ART: Record<string, React.ReactNode> = {
   "d-pendants": <><path d="M24 26Q60 74 96 26" fill="none" stroke={G} strokeWidth="2.5" /><Dia x={60} y={78} s={1.2} /></>,
   "d-bracelets": <><path d="M14 74Q60 40 106 74" fill="none" stroke={G} strokeWidth="6" strokeLinecap="round" /><Dia x={34} y={66} s={.5} /><Dia x={60} y={58} s={.5} /><Dia x={86} y={66} s={.5} /></>,
   "i-solitaire": <><circle cx="60" cy="80" r="22" fill="none" stroke={G} strokeWidth="6" /><path d="M50 56L56 50H64L70 56Z" fill={G} /><Dia x={60} y={40} s={1.4} /></>,
-  "i-loose": <><Dia x={60} y={66} s={3} /><path d="M52 24L60 14L68 24" fill="none" stroke="#C2A25E" strokeWidth="2" /></>,
+  "i-loose": <><Dia x={60} y={66} s={3} /><path d="M52 24L60 14L68 24" fill="none" stroke="#D4AF37" strokeWidth="2" /></>,
 };
 export default function Art({ id }: { id: string }) {
   return (<svg viewBox="0 0 120 120" className="h-full w-full" role="img" aria-label="Illustration">{defs}{ART[id] ?? ART.rings}</svg>);

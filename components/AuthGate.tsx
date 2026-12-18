@@ -5,7 +5,7 @@ import { CITIES } from "@/lib/rates";
 import { normMobile } from "@/lib/phone";
 import Link from "next/link";
 import { CITY_UR } from "@/lib/t";
-const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 text-base font-semibold outline-none focus:border-[#C2A25E]";
+const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 text-base font-semibold outline-none focus:border-[#D4AF37]";
 export function ProfileForm({ t, lang, onDone }: { t: Record<string, string>; lang: string; onDone: () => void }) {
   const { sb, user, profile } = useAuth();
   const [name, setName] = useState(profile?.name ?? ""); const [mobile, setMobile] = useState(profile?.mobile ?? ""); const [city, setCity] = useState(profile?.city ?? "Faisalabad"); const [wa, setWa] = useState(profile?.wa_consent ?? false); const [msg, setMsg] = useState("");
@@ -30,7 +30,7 @@ export function SignIn({ t, lang = "en" }: { t: Record<string, string>; lang?: s
   return (<div className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-5"><h2 className="text-lg font-extrabold">{t.signinT}</h2><p className="text-sm text-mute">{t.signinD}</p>
     {sent ? <p className="rounded-2xl bg-sand p-3 text-sm font-semibold">{t.checkMail}</p> : (<><input type="email" dir="ltr" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={inp} />
       <button onClick={go} disabled={!email.includes("@")} className="press rounded-full bg-ink py-3.5 font-bold text-paper disabled:opacity-40">{t.sendLink}</button></>)}
-    {err && <p className="text-sm text-red-500">{err}</p>}{t.privacy && <p className="text-xs text-mute">{t.privacy} <Link href={`/${lang}/privacy`} className="font-semibold underline">{t.privacyL}</Link></p>}</div>);
+    {err && <p className="text-sm text-down">{err}</p>}{t.privacy && <p className="text-xs text-mute">{t.privacy} <Link href={`/${lang}/privacy`} className="font-semibold underline">{t.privacyL}</Link></p>}</div>);
 }
 export default function AuthGate({ t, lang, children }: { t: Record<string, string>; lang: string; children: React.ReactNode }) {
   const { user, profile, ready, reload } = useAuth();

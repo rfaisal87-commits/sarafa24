@@ -29,7 +29,7 @@ export default async function Trends({ params, searchParams }: P) {
         {vals.length < 2 ? <p className="py-10 text-center text-sm text-mute">{t.notEnough}</p> : (<>
           <p className="text-sm font-semibold text-mute">{t.per}</p>
           <p dir="ltr" className="num text-3xl font-extrabold">Rs {fmt(vals[vals.length - 1])}</p>
-          <p dir="ltr" className={`num text-sm font-bold ${ch >= 0 ? "text-emerald-600" : "text-red-500"}`}>{ch >= 0 ? "▲" : "▼"} Rs {fmt(Math.abs(ch))} ({Math.abs(chp).toFixed(2)}%)</p>
+          <p dir="ltr" className={`num text-sm font-bold ${ch >= 0 ? "text-up" : "text-down"}`}>{ch >= 0 ? "▲" : "▼"} Rs {fmt(Math.abs(ch))} ({Math.abs(chp).toFixed(2)}%)</p>
           <div className="mt-4"><TrendChart data={h.map((x) => ({ v: x[metal], at: x.at }))} /></div>
           <div dir="ltr" className="mt-1 flex justify-between text-[11px] text-mute"><span>{day(h[0].at)}</span><span>{day(h[h.length - 1].at)}</span></div></>)}
       </section>
