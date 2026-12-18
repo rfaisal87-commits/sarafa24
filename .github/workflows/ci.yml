@@ -13,6 +13,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: npm install --package-lock-only --legacy-peer-deps
       - run: npm ci --legacy-peer-deps
       - run: npm run typecheck
       - run: npm run lint
@@ -21,6 +22,12 @@ jobs:
         run: |
           npm audit --json > /tmp/npm-audit.json || true
           node -e 'const a=require("/tmp/npm-audit.json"); console.log("Dependency audit:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name + ": " + item.severity + " | fix: " + JSON.stringify(item.fixAvailable));'
+      - name: Upload generated dependency lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: tolax-vitest-upgrade-lock
+          path: package-lock.json
+          if-no-files-found: error
       - name: Build (retry known Next.js Google Fonts parser flake)
         shell: bash
         run: |
