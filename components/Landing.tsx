@@ -4,7 +4,7 @@ import { SHOP, T } from "@/lib/t";
 import { latest } from "@/lib/data";
 import { adjOf, caratPrice, fmt } from "@/lib/rates";
 import Icon from "./Icon";
-import { Mark } from "./Shell";
+import { Wordmark } from "./Shell";
 import TrustStrip from "./TrustStrip";
 export default async function Landing({ lang }: { lang: "en" | "ur" }) {
   const c = LAND[lang]; const t = T[lang]; const ur = lang === "ur"; const app = `/${lang}`;
@@ -13,7 +13,7 @@ export default async function Landing({ lang }: { lang: "en" | "ur" }) {
   const btn = "press inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold";
   return (<div dir={c.dir} lang={lang} style={{ ["--f" as string]: ur ? "var(--font-nastaliq), 'Noto Nastaliq Urdu'" : "var(--font-inter), Inter", ["--fd" as string]: ur ? "var(--font-nastaliq), 'Noto Nastaliq Urdu'" : "var(--font-cinzel), Cinzel, Georgia", lineHeight: ur ? 1.9 : undefined }} className="min-h-screen bg-paper text-ink">
     <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
-      <Link href={ur ? "/ur/welcome" : "/"} className="flex items-center gap-2 text-xl font-bold"><Mark />{t.brand}</Link>
+      <Link href={ur ? "/ur/welcome" : "/"} className="flex items-center gap-2 text-xl font-bold"><Wordmark size={26} /></Link>
       <nav className="hidden items-center gap-6 text-sm font-semibold text-mute md:flex"><a href="#features" className="hover:text-ink">{c.nav[0]}</a><a href="#install" className="hover:text-ink">{c.nav[1]}</a><a href="#faq" className="hover:text-ink">{c.nav[2]}</a></nav>
       <div className="flex items-center gap-2"><Link href={c.otherHref} hrefLang={ur ? "en" : "ur"} className="press rounded-full bg-chip px-3.5 py-2 text-[13px] font-bold">{c.other}</Link><Link href={app} className="press rounded-full bg-ink px-4 py-2 text-sm font-bold text-paper">{c.open}</Link></div></header>
 

@@ -1,4 +1,5 @@
 const P: Record<string, string> = {
+  home: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z",
   rates: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z",
   trends: "M3 17l6-6 4 4 7-8M15 7h5v5",
   vault: "M4 7h16v12H4zM8 7V5h8v2M12 11v4M10 13h4",
