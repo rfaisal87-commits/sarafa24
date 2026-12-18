@@ -17,7 +17,7 @@ export default function AlertsView({ t, lang, defCity }: { t: Record<string, str
   async function enable() { const r = await enablePush(sb); if (r === "ok") { setOn(true); setMsg(t.notifOn); } else setMsg(r === "denied" ? t.notifBlocked : t.notifUnsupported); }
   async function create() { const p = Number(price.replace(/,/g, "")); if (!p) return setMsg(t.needPrice); await sb.from("alerts").insert({ city, metal, direction: dir, price: p }); setPrice(""); setMsg(""); load(); }
   const seg = (a: boolean) => `press flex-1 rounded-xl py-2.5 text-sm font-bold ${a ? "bg-ink text-paper" : "bg-chip"}`;
-  const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#D4A73C]";
+  const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#C2A25E]";
   return (<div className="flex flex-col gap-4"><p className="text-sm text-mute">{t.alertsD}</p>
     <div className="rounded-3xl border border-line bg-card p-4">
       {on ? <p className="flex items-center gap-2 text-sm font-bold text-emerald-600"><Icon n="bell" s={18} />{t.notifOn}</p> : (<><button onClick={enable} className="press flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 font-bold text-paper"><Icon n="bell" s={18} />{t.enableNotif}</button>

@@ -20,7 +20,7 @@ Supabase project: `hvxpjvwqfzkssnnixfsn` (name `sarafa24`). Never touch his othe
 - Admin = email listed in table `admins`. All checks are done by RLS.
 
 ## Key design decisions
-- English and Urdu fully separate (RTL for Urdu). Fonts: Inter + Fraunces headings (EN), Noto Naskh Arabic (UR). Warm gold theme, dark mode.
+- English and Urdu fully separate (RTL for Urdu). Fonts: Inter + Cinzel headings (EN), Noto Naskh Arabic (UR). Emerald + champagne gold theme, dark mode.
 - Admin types only 24K per tola and silver per tola per city (6 cities). 22K/21K/18K = 24K × k / 24 plus optional adjust. 1 tola = 11.664 g.
 - World gold XAU/USD from MetalCharts free plan (200 requests a month, cached 4 h, credit link required). Manual USD fallback. **Currently the live feed shows "Updated by us" on production, so it is falling back to manual. Cause not yet found. Use Admin > Rates > "Live world gold feed" > Test now.**
 - AI rate reader: skipped by Faisal. Do not build.

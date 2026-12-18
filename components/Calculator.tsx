@@ -23,7 +23,7 @@ export default function Calculator({ g24, t }: { g24: number; t: Record<string, 
     if (typeof navigator !== "undefined" && navigator.share) navigator.share({ text: lines }).catch(() => {}); else window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`, "_blank");
   };
   const seg = (on: boolean) => `press flex-1 rounded-xl py-2.5 text-sm font-bold ${on ? "bg-ink text-paper" : "bg-chip"}`;
-  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 text-lg font-bold outline-none focus:border-[#D4A73C]";
+  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 text-lg font-bold outline-none focus:border-[#C2A25E]";
   return (<div className="flex flex-col gap-4">
     <div className="rounded-3xl border border-line bg-card p-4"><label className="text-xs font-bold text-mute">{t.weight}</label>
       <div className="mt-1 flex gap-2"><input inputMode="decimal" dir="ltr" value={w} onChange={(e) => setW(e.target.value)} className={inp} />

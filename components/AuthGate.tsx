@@ -5,7 +5,7 @@ import { CITIES } from "@/lib/rates";
 import { normMobile } from "@/lib/phone";
 import Link from "next/link";
 import { CITY_UR } from "@/lib/t";
-const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 text-base font-semibold outline-none focus:border-[#D4A73C]";
+const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 text-base font-semibold outline-none focus:border-[#C2A25E]";
 export function ProfileForm({ t, lang, onDone }: { t: Record<string, string>; lang: string; onDone: () => void }) {
   const { sb, user, profile } = useAuth();
   const [name, setName] = useState(profile?.name ?? ""); const [mobile, setMobile] = useState(profile?.mobile ?? ""); const [city, setCity] = useState(profile?.city ?? "Faisalabad"); const [wa, setWa] = useState(profile?.wa_consent ?? false); const [msg, setMsg] = useState("");

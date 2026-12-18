@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { useAuth } from "./useAuth";
 import { normMobile } from "@/lib/phone";
 type V = { id: string; kind: string; visit_date: string; slot: string; status: string };
-const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#D4A73C]";
+const inp = "w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#C2A25E]";
 export default function VisitView({ t, lang, kind0 }: { t: Record<string, string>; lang: string; kind0: string }) {
   const sb = db(); const { profile } = useAuth();
   const [name, setName] = useState(""); const [mobile, setMobile] = useState(""); const [kind, setKind] = useState(kind0); const [date, setDate] = useState(""); const [slot, setSlot] = useState("afternoon"); const [note, setNote] = useState(""); const [msg, setMsg] = useState(""); const [list, setList] = useState<V[]>([]);

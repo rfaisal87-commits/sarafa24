@@ -12,7 +12,7 @@ export default async function Landing({ lang }: { lang: "en" | "ur" }) {
   const { cur } = await latest("Faisalabad").catch(() => ({ cur: null }));
   const live = cur ? [[c.k24, cur.gold24], [c.k22, caratPrice(cur.gold24, 22, adjOf(cur, 22))], [c.ag, cur.silver]] as const : null;
   const btn = "press inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold";
-  return (<div dir={c.dir} lang={lang} style={{ ["--f" as string]: ur ? "'Noto Naskh Arabic'" : "'Inter'", ["--fd" as string]: ur ? "'Noto Naskh Arabic'" : "'Fraunces', Georgia" }} className="min-h-screen bg-paper text-ink">
+  return (<div dir={c.dir} lang={lang} style={{ ["--f" as string]: ur ? "'Noto Naskh Arabic'" : "'Inter'", ["--fd" as string]: ur ? "'Noto Naskh Arabic'" : "'Cinzel', Georgia" }} className="min-h-screen bg-paper text-ink">
     <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
       <Link href={ur ? "/ur/welcome" : "/"} className="flex items-center gap-2 text-xl font-bold"><Mark />{t.brand}</Link>
       <nav className="hidden items-center gap-6 text-sm font-semibold text-mute md:flex"><a href="#features" className="hover:text-ink">{c.nav[0]}</a><a href="#install" className="hover:text-ink">{c.nav[1]}</a><a href="#faq" className="hover:text-ink">{c.nav[2]}</a></nav>
@@ -49,8 +49,8 @@ export default async function Landing({ lang }: { lang: "en" | "ur" }) {
         {[c.ia, c.ii].map(([n, steps]) => (<div key={n as string} className="rounded-3xl border border-line bg-card p-6"><h3 className="text-lg font-bold">{n as string}</h3><ol className="mt-4 flex flex-col gap-3">{(steps as readonly string[]).map((s, i) => <li key={s} className="flex gap-3 text-sm"><span className="font-bold text-gold">{i + 1}.</span><span>{s}</span></li>)}</ol></div>))}
         <div className="rounded-3xl border border-dashed border-line p-6"><h3 className="text-lg font-bold">{c.stores}</h3><p className="mt-2 text-sm text-mute">{c.storesD}</p><div className="mt-4 flex flex-wrap gap-2">{["Google Play", "App Store"].map((s) => <span key={s} aria-disabled className="rounded-full bg-chip px-4 py-2 text-xs font-bold text-mute">{s} · {c.soon}</span>)}</div></div></div></section>
 
-    <section className="mx-auto max-w-6xl px-5 pb-20"><div className="grid gap-6 rounded-[32px] border border-[#D4A73C]/50 bg-sand p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:p-9">
-      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D4A73C] bg-card text-sm font-extrabold tracking-wide text-gold">IGI</span>
+    <section className="mx-auto max-w-6xl px-5 pb-20"><div className="grid gap-6 rounded-[32px] border border-[#C2A25E]/50 bg-sand p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:p-9">
+      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#C2A25E] bg-card text-sm font-extrabold tracking-wide text-gold">IGI</span>
       <div><h2 className="text-2xl font-bold">{c.tH}</h2><p className="mt-2 max-w-2xl text-sm text-mute">{c.tD}</p><p className="mt-2 text-sm font-semibold">{t.disc}</p></div>
       <div className="flex flex-wrap gap-2 md:flex-col"><a href={`https://wa.me/${SHOP.wa}`} className={`${btn} bg-ink text-paper`}>{c.wa}</a><a href={SHOP.map} className={`${btn} bg-card`}>{c.visit}</a><a href={`tel:${SHOP.tel}`} className={`${btn} bg-card`}>{c.call}</a></div></div></section>
 

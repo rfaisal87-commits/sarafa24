@@ -11,7 +11,7 @@ function BridalPlan({ g24, t }: { g24: number; t: Record<string, string> }) {
   const [b, setB] = useState<Bridal | null>(null); const [edit, setEdit] = useState(false); const [d, setD] = useState({ date: "", tola: "", saved: "" });
   useEffect(() => { try { const v = JSON.parse(localStorage.getItem("bridal") || "null") as Bridal | null; if (v) { setB(v); setD({ date: v.date, tola: String(v.tola), saved: String(v.saved || "") }); } else setEdit(true); } catch { setEdit(true); } }, []);
   const n = (x: string) => Number(x.replace(/,/g, "")) || 0;
-  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#D4A73C]";
+  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#C2A25E]";
   const save = () => { if (!d.date || !n(d.tola)) return; const v = { date: d.date, tola: n(d.tola), saved: n(d.saved) }; try { localStorage.setItem("bridal", JSON.stringify(v)); } catch {} setB(v); setEdit(false); };
   const days = b ? Math.ceil((new Date(b.date).getTime() - Date.now()) / 86400000) : 0; const months = Math.max(1, Math.ceil(days / 30.4));
   const need = b ? b.tola * g24 * 22 / 24 : 0; const left = b ? Math.max(0, need - b.saved) : 0;
@@ -34,7 +34,7 @@ function Goals({ g24, t }: { g24: number; t: Record<string, string> }) {
   const load = async () => { const { data } = await sb.from("goals").select("*").order("created_at"); setGoals(((data ?? []) as Goal[]).map((g) => ({ ...g, target_tola: Number(g.target_tola), saved_tola: Number(g.saved_tola) }))); };
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const n = (s: string) => Number(s.replace(/,/g, "")) || 0;
-  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#D4A73C]";
+  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#C2A25E]";
   return (<section className="flex flex-col gap-3"><div><h2 className="text-lg font-extrabold">{t.goalsT}</h2><p className="text-sm text-mute">{t.goalsD}</p></div>
     {goals.map((g) => { const pct = Math.min(100, Math.round((g.saved_tola / g.target_tola) * 100)); return (
       <div key={g.id} className="animate-up rounded-2xl border border-line bg-card p-4"><div className="flex items-center justify-between"><p className="font-bold">{g.name}</p>
@@ -61,7 +61,7 @@ function VaultInner({ g24, silver, prev24, prevSilver, t }: { g24: number; silve
   const num = (s: string) => Number(s.replace(/,/g, "")) || 0;
   const value = (i: Item) => { const tola = i.unit === "tola" ? i.w : i.w / TOLA; return i.metal === "silver" ? tola * silver : tola * (g24 * i.k) / 24; };
   const total = items.reduce((a, i) => a + value(i), 0);
-  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#D4A73C]";
+  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 font-bold outline-none focus:border-[#C2A25E]";
   const seg = (on: boolean) => `press flex-1 rounded-xl py-2.5 text-sm font-bold ${on ? "bg-ink text-paper" : "bg-chip"}`;
   return (<div className="flex flex-col gap-4"><p className="text-sm text-mute">{t.vaultIntro}</p>
     <div className="goldcard rounded-[28px] p-5"><p className="text-sm font-bold">{t.totalV}</p><p dir="ltr" className="num text-[40px] font-extrabold leading-tight">Rs {f(total)}</p>
@@ -91,7 +91,7 @@ export default function VaultApp(props: { g24: number; silver: number; prev24: n
   const t = props.t; const [stored, setStored] = useState<string | null>(null); const [ready, setReady] = useState(false); const [open, setOpen] = useState(false);
   const [pin, setPin] = useState(""); const [err, setErr] = useState(""); const [setting, setSetting] = useState(false);
   useEffect(() => { try { const v = localStorage.getItem("vpin"); setStored(v); setOpen(!v || sessionStorage.getItem("vpin_ok") === "1"); } catch { setOpen(true); } setReady(true); }, []);
-  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 text-center text-2xl font-bold tracking-[0.5em] outline-none focus:border-[#D4A73C]";
+  const inp = "num w-full rounded-xl border border-line bg-card px-3 py-3 text-center text-2xl font-bold tracking-[0.5em] outline-none focus:border-[#C2A25E]";
   if (!ready) return null;
   const submit = async () => {
     if (!/^\d{4}$/.test(pin)) return;
