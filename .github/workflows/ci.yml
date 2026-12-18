@@ -45,3 +45,36 @@ jobs:
           done
           echo "Build still failed after retries of the known next/font Google URL parsing issue."
           exit 1
+
+  sync-lock:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/maintenance/ci-font-build-reliability'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: tolax-vitest-upgrade-lock
+          path: /tmp/tolax-lock
+      - name: Commit generated lockfile
+        shell: bash
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "Branch advanced during CI; refusing to overwrite a newer lockfile."
+            exit 1
+          fi
+          cp /tmp/tolax-lock/package-lock.json package-lock.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "Lockfile already current."
+            exit 0
+          fi
+          git commit -m "chore: sync package lock for Vitest 5"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
