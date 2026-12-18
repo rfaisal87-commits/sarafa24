@@ -21,3 +21,6 @@ h1{font-family:var(--fd,var(--f)),system-ui,sans-serif;letter-spacing:.01em}[dir
 [dir=rtl] .text-sm{font-size:.9375rem;line-height:1.75}
 [dir=rtl] .text-\[11px\]{font-size:12.5px}
 [dir=rtl] .text-\[12px\],[dir=rtl] .text-\[13px\]{font-size:13.5px}
+
+.serif{font-family:var(--fs,Georgia),Georgia,serif}
+[dir=rtl] .serif{font-style:normal}
